@@ -6,9 +6,9 @@ func _ready() -> void:
 	UI.background(self)
 	var size := get_viewport_rect().size
 
-	var title := UI.title("Rabuloo", 160)
-	title.position = Vector2(0, 60)
-	title.size = Vector2(size.x, 220)
+	var title := UI.clay_title("Rabuloo", 170)
+	title.position = Vector2(0, 40)
+	title.size = Vector2(size.x, 240)
 	add_child(title)
 
 	var owl := Owl.new()

@@ -9,7 +9,7 @@ func _ready() -> void:
 	UI.background(self)
 	var size := get_viewport_rect().size
 
-	var home := UI.clay_button("⌂", Color("#c98a7a"), Vector2(120, 120), 64)
+	var home := UI.clay_icon_button("house", Color("#d98b6f"))
 	home.position = Vector2(30, 30)
 	home.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main_menu.tscn"))
 	add_child(home)

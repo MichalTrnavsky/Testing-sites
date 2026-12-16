@@ -24,7 +24,11 @@ Engine: **Godot 4.5** (zadarmo, open source).
 - **Rodičovská brána** (`scripts/parental_gate.gd`): pred obchodom treba vyriešiť príklad
   na násobenie. Apple to pri detských aplikáciách vyžaduje.
 - **Ukladanie postupu** (`autoload/game_state.gd`): dokončené úrovne (hviezdička) a stav nákupu.
-- **Plastelínový vzhľad, zatiaľ provizórny**: tvary aj Sova sú kreslené kódom (`scripts/clay_shape.gd`).
+- **Plastelínový vzhľad** (`shaders/clay.gdshader`, `scripts/clay_shape.gd`): každý tvar má nepravidelný
+  okraj, vypuklý povrch, hrbolčeky, odtlačok prsta a mäkký tieň. Sova je poskladaná z plastelínových
+  kúskov, tlačidlá a bubliny sú plastelínové placky a cieľové jamky sú vtlačené s vyvýšeným okrajom.
+  Všetko sa kreslí v reálnom čase, nepotrebuje to žiadne obrázky.
+- **Písmo** Baloo 2 (licencia SIL OFL, `fonts/`).
 
 ## Spustenie
 
@@ -39,15 +43,21 @@ godot --headless --path . res://tools/smoke_test.tscn
 
 ## Ďalšie kroky
 
-### Grafika (plastelína)
-Nahraď kreslené tvary obrázkami (`Sprite2D`). Plastelínový vzhľad sa dá získať dvoma spôsobmi:
-- vymodelovať postavičky z plastelíny, odfotiť ich na bielom pozadí a vystrihnúť,
-- alebo ich vymodelovať v 3D programe (napr. Blender) a vyrenderovať s „clay“ materiálom.
+### Grafika
+Farby a tvary sa menia v `levels/level_catalog.gd`, vzhľad Sovy v `scripts/owl.gd`.
+Ak budeš chcieť zložitejšie postavičky (zvieratká, ovocie), dajú sa nahradiť fotkami alebo rendermi
+skutočných plastelínových modelov (`Sprite2D`). Kreslené tvary pritom môžu zostať pre tlačidlá a jamky.
 
-### Hlas Sovy
-Nahrávky ulož ako `audio/voice/<kľúč>.ogg`. Bez nahrávky sa zobrazí len bublina.
-Kľúče: `welcome`, `choose_level`, `locked_level`, `unlocked`, `try_again`, `level_done`,
-`praise_1`–`praise_4` a `intro_<id úrovne>` (napr. `intro_farby`).
+### Hlas Sovy (ElevenLabs)
+Všetky repliky sú v `dubbing/voice_lines.csv`. Vygeneruješ ich na svojom počítači:
+```
+export ELEVENLABS_API_KEY=tvoj_kluc
+python3 tools/generate_voice.py --list-voices      # vyber hlas
+export ELEVENLABS_VOICE_ID=id_hlasu
+python3 tools/generate_voice.py                    # vytvorí audio/voice/<kľúč>.mp3
+```
+Hra nahrávky načíta automaticky (podporuje `.mp3`, `.ogg` aj `.wav`). Bez nahrávky sa zobrazí len bublina.
+Keď pridáš novú repliku v kóde, doplň ju aj do CSV.
 
 ### iOS export a nákupy
 - Export pre iOS vyžaduje **Mac s Xcode** a **Apple Developer Program** (platí sa ročný poplatok; aktuálnu sumu over u Apple).
@@ -64,6 +74,9 @@ autoload/   GameState (postup, odomknutie), Store (nákupy)
 levels/     LevelCatalog – definície úrovní
 scenes/     main_menu, level_select, level
 scripts/    Owl, ClayShape, UI, ParentalGate, ShopPanel
-tools/      smoke_test – automatický test
+shaders/    plastelínový shader tvarov a pozadia
+fonts/      písmo Baloo 2 (OFL)
+tools/      smoke_test – automatický test, generate_voice.py – dabing cez ElevenLabs
 audio/voice nahrávky hlasu Sovy
+dubbing/    voice_lines.csv – texty replík na dabing
 ```

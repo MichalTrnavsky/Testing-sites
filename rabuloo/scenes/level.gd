@@ -21,7 +21,7 @@ func _ready() -> void:
 	UI.background(self)
 	var size := get_viewport_rect().size
 
-	var home := UI.clay_button("⌂", Color("#c98a7a"), Vector2(120, 120), 64)
+	var home := UI.clay_icon_button("house", Color("#d98b6f"))
 	home.position = Vector2(30, 30)
 	home.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/level_select.tscn"))
 	add_child(home)
@@ -146,7 +146,7 @@ func _on_level_complete() -> void:
 	var size := get_viewport_rect().size
 	var next_index := GameState.current_level + 1
 	var has_next := next_index < LevelCatalog.count()
-	var next := UI.clay_button("➜" if has_next else "⌂", Color("#6cc070"), Vector2(220, 180), 96)
+	var next := UI.clay_icon_button("arrow" if has_next else "house", Color("#6cc070"), Vector2(220, 180))
 	next.position = Vector2(size.x - 260, size.y - 220)
 	next.scale = Vector2.ZERO
 	next.pivot_offset = Vector2(110, 90)
