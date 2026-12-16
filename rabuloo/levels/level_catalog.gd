@@ -7,7 +7,7 @@ extends RefCounted
 const FREE_PER_CATEGORY := 2
 
 const CATEGORIES := [
-	{"id": "farby", "title": "Farby", "icon": "balloon", "game": "match", "color": "#e8574a",
+	{"id": "farby", "title": "Farby", "icon": "ball", "game": "match", "color": "#e8574a",
 		"levels": [
 			{"mode": "color", "n": 3, "intro": "match_color"},
 			{"mode": "color", "n": 4, "intro": "match_color"},
@@ -47,7 +47,7 @@ const CATEGORIES := [
 			{"min": 3, "max": 7, "rounds": 3, "intro": "count"},
 			{"min": 5, "max": 10, "rounds": 3, "intro": "count"},
 		]},
-	{"id": "pexeso", "title": "Pexeso", "icon": "ladybug", "game": "memory", "color": "#b07ae0",
+	{"id": "pexeso", "title": "Pexeso", "icon": "frog", "game": "memory", "color": "#b07ae0",
 		"levels": [
 			{"pairs": 2, "intro": "memory"},
 			{"pairs": 3, "intro": "memory"},
@@ -79,6 +79,30 @@ const CATEGORIES := [
 			{"pattern": "ABB", "kind": "object", "rounds": 3, "intro": "pattern"},
 			{"pattern": "ABC", "kind": "object", "rounds": 3, "intro": "pattern"},
 		]},
+	{"id": "bludisko", "title": "Bludisko", "icon": "ladybug", "game": "maze", "color": "#7fb069",
+		"levels": [
+			{"cols": 3, "rows": 2, "intro": "maze"},
+			{"cols": 4, "rows": 3, "intro": "maze"},
+			{"cols": 5, "rows": 3, "intro": "maze"},
+			{"cols": 6, "rows": 4, "intro": "maze"},
+			{"cols": 7, "rows": 5, "intro": "maze"},
+		]},
+	{"id": "puzzle", "title": "Puzzle", "icon": "pig", "game": "puzzle", "color": "#e8a03a",
+		"levels": [
+			{"cols": 2, "rows": 1, "intro": "puzzle"},
+			{"cols": 3, "rows": 1, "intro": "puzzle"},
+			{"cols": 2, "rows": 2, "intro": "puzzle"},
+			{"cols": 3, "rows": 2, "intro": "puzzle"},
+			{"cols": 3, "rows": 3, "intro": "puzzle"},
+		]},
+	{"id": "pismenka", "title": "Písmenká", "icon": "letter_A", "game": "letters", "color": "#5b8bd9",
+		"levels": [
+			{"mode": "same", "choices": 3, "rounds": 4},
+			{"mode": "same", "choices": 4, "tricky": true, "rounds": 4},
+			{"mode": "case", "choices": 3, "rounds": 4},
+			{"mode": "say", "choices": 3, "rounds": 4},
+			{"mode": "first", "choices": 3, "rounds": 4},
+		]},
 	{"id": "baloniky", "title": "Balóniky", "icon": "balloon", "game": "balloons", "color": "#4a8be8",
 		"levels": [
 			{"target": 3, "speed": 110.0, "colors": 2, "interval": 1.3},
@@ -95,7 +119,18 @@ const CATEGORIES := [
 			{"picture": "car"},
 			{"picture": "butterfly"},
 		]},
+	{"id": "zvieratka", "title": "Zvieratká", "icon": "bear", "game": "coloring", "color": "#c98a5a",
+		"levels": [
+			{"picture": "cat"},
+			{"picture": "bear"},
+			{"picture": "pig"},
+			{"picture": "frog"},
+			{"picture": "rabbit"},
+		]},
 ]
+
+## Nálepky: každá úroveň má svoju nálepku do albumu.
+const STICKER_BG := ["#fff3df", "#e2f0fb", "#fde8ef", "#e6f4dc"]
 
 static var _levels: Array = []
 
@@ -134,6 +169,38 @@ static func in_category(ci: int) -> Array:
 		if _levels[i]["category"] == ci:
 			out.append(i)
 	return out
+
+
+static func sticker(index: int) -> Dictionary:
+	var objs: Array = ClayObjects.all() + ["house"]
+	var n := objs.size()
+	var obj: String = objs[(index * 7) % n]
+	var round_i := index / n
+	var tint: Variant = null
+	if round_i > 0 and obj in ClayObjects.TINTABLE:
+		tint = Palette.c(Palette.names()[(index + round_i) % Palette.names().size()])
+	return {"obj": obj, "tint": tint, "bg": STICKER_BG[round_i % STICKER_BG.size()]}
+
+
+## Plastelínová nálepka: biely okraj, farebný podklad, predmet.
+static func make_sticker(index: int, r := 80.0) -> Node2D:
+	var d := sticker(index)
+	var root := Node2D.new()
+	var rim := ClayShape.new()
+	rim.kind = "circle"
+	rim.radius = r
+	rim.color = Color("#fffdf8")
+	rim.wobble = 0.3
+	root.add_child(rim)
+	var inner := ClayShape.new()
+	inner.kind = "circle"
+	inner.radius = r * 0.84
+	inner.color = Color(d["bg"])
+	inner.wobble = 0.3
+	inner.shadow_strength = 0.0
+	root.add_child(inner)
+	root.add_child(ClayObjects.make(d["obj"], r / 85.0, d["tint"]))
+	return root
 
 
 static func paid_count() -> int:

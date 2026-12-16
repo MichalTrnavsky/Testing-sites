@@ -10,6 +10,9 @@ const GAMES := {
 	"pattern": preload("res://scripts/minigames/pattern_game.gd"),
 	"balloons": preload("res://scripts/minigames/balloons_game.gd"),
 	"coloring": preload("res://scripts/minigames/coloring_game.gd"),
+	"maze": preload("res://scripts/minigames/maze_game.gd"),
+	"puzzle": preload("res://scripts/minigames/puzzle_game.gd"),
+	"letters": preload("res://scripts/minigames/letters_game.gd"),
 }
 const PRAISE := ["praise_1", "praise_2", "praise_3", "praise_4", "praise_5"]
 
@@ -29,22 +32,25 @@ func _ready() -> void:
 	home.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/level_select.tscn"))
 	add_child(home)
 
-	var area := Rect2(Vector2(330, 200), Vector2(size.x - 370, size.y - 240))
-	game = GAMES[_level["game"]].new()
-	game.setup(_level, area)
-	add_child(game)
-	game.say.connect(_say)
-	game.correct.connect(_on_correct)
-	game.wrong.connect(func(key): _say(key if key != "" else "try_again"))
-	game.completed.connect(_on_completed)
-	game.start()
-
 	_owl = Owl.new()
 	_owl.scale = Vector2(0.85, 0.85)
 	_owl.position = Vector2(160, size.y * 0.55)
 	_owl.bubble_offset = Vector2(110, (40.0 - size.y * 0.55) / 0.85)
 	add_child(_owl)
+
+	var area := Rect2(Vector2(330, 200), Vector2(size.x - 370, size.y - 240))
+	game = GAMES[_level["game"]].new()
+	game.setup(_level, area)
+	add_child(game)
+	move_child(_owl, -1)
+	game.say.connect(_say)
+	game.correct.connect(_on_correct)
+	game.wrong.connect(func(key):
+		Sfx.play("wrong")
+		_say(key if key != "" else "try_again"))
+	game.completed.connect(_on_completed)
 	_say(game.intro_key())
+	game.start()
 
 
 func _say(key: String) -> void:
@@ -53,6 +59,7 @@ func _say(key: String) -> void:
 
 
 func _on_correct(key: String) -> void:
+	Sfx.play("correct")
 	if key == "":
 		var options := PRAISE.filter(func(p): return p != _last_praise)
 		key = options.pick_random()
@@ -61,10 +68,16 @@ func _on_correct(key: String) -> void:
 
 
 func _on_completed() -> void:
-	GameState.complete_level(GameState.current_level)
+	var new_sticker := GameState.complete_level(GameState.current_level)
 	if _level["game"] != "coloring":
 		_say("level_done")
+	Sfx.play("fanfare", 0.0)
 	_confetti()
+	if new_sticker:
+		await get_tree().create_timer(1.0).timeout
+		if not is_inside_tree():
+			return
+		_show_sticker()
 
 	var size := get_viewport_rect().size
 	var next_index := _next_level()
@@ -91,6 +104,25 @@ func _next_level() -> int:
 	if i >= 0 and i + 1 < same.size() and GameState.is_unlocked(same[i + 1]):
 		return same[i + 1]
 	return -1
+
+
+## Odmena: nová nálepka sa zatočí na stred obrazovky a potom odletí do albumu (hore vpravo).
+func _show_sticker() -> void:
+	var size := get_viewport_rect().size
+	var st := LevelCatalog.make_sticker(GameState.current_level, 150)
+	st.position = size / 2.0
+	st.scale = Vector2.ZERO
+	st.rotation = -PI
+	add_child(st)
+	Sfx.play("sparkle", 0.0)
+	_say("sticker_new")
+	var t := st.create_tween()
+	t.tween_property(st, "scale", Vector2.ONE, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.parallel().tween_property(st, "rotation", 0.1, 0.5)
+	t.tween_interval(1.3)
+	t.tween_property(st, "position", Vector2(size.x - 90, 90), 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.parallel().tween_property(st, "scale", Vector2(0.25, 0.25), 0.5)
+	t.tween_callback(st.queue_free)
 
 
 func _confetti() -> void:

@@ -3,22 +3,24 @@
 2D vzdelávacia hra pre deti do 6 rokov pre iOS. Dieťa hrou sprevádza Sova.
 Engine: **Godot 4.5** (zadarmo, open source).
 
-| Menu | Výber hry | Úrovne hry |
+| Menu | Výber hry | Album nálepiek |
 |---|---|---|
-| ![](docs/screenshots/01_menu.png) | ![](docs/screenshots/02_vyber_hry.png) | ![](docs/screenshots/03_urovne_kategorie.png) |
+| ![](docs/screenshots/01_menu.png) | ![](docs/screenshots/02_vyber_hry.png) | ![](docs/screenshots/07_album.png) |
 
-| Tiene | Triedenie | Počítanie |
+| Bludisko | Puzzle | Písmenká |
 |---|---|---|
-| ![](docs/screenshots/10_tiene_3.png) | ![](docs/screenshots/10_triedenie_3.png) | ![](docs/screenshots/10_pocitanie_3.png) |
+| ![](docs/screenshots/10_bludisko_3.png) | ![](docs/screenshots/10_puzzle_3.png) | ![](docs/screenshots/10_pismenka_3.png) |
 
-| Pexeso | Vzory | Omaľovánky |
+| Tiene | Triedenie | Pexeso |
 |---|---|---|
-| ![](docs/screenshots/10_pexeso_3.png) | ![](docs/screenshots/10_vzory_3.png) | ![](docs/screenshots/10_omalovanky_3.png) |
+| ![](docs/screenshots/10_tiene_3.png) | ![](docs/screenshots/10_triedenie_3.png) | ![](docs/screenshots/10_pexeso_3.png) |
+
+Všetky plastelínové predmety: [docs/screenshots/08_predmety.png](docs/screenshots/08_predmety.png)
 
 ## Obsah hry
 
-**11 minihier × 5 úrovní = 55 úrovní.** Obtiažnosť v každej hre stúpa. Obsah úrovne (farby, predmety,
-počty, poradie) sa pri každom hraní náhodne obmieňa, takže sa dá hrať opakovane.
+**15 hier × 5 úrovní = 75 úrovní.** Obtiažnosť v každej hre stúpa. Obsah úrovne (farby, predmety,
+počty, poradie, bludisko, obrázok v puzzle) sa pri každom hraní náhodne obmieňa.
 
 | Hra | Čo dieťa robí | Čo sa učí |
 |---|---|---|
@@ -31,23 +33,36 @@ počty, poradie) sa pri každom hraní náhodne obmieňa, takže sa dá hrať op
 | Veľké a malé | ťukne na najväčší/najmenší, zoraďuje podľa veľkosti | porovnávanie |
 | Čo nepatrí? | nájde predmet, ktorý je iný (iný predmet alebo farba) | logika |
 | Vzory | doplní, čo príde ďalej (AB, AAB, ABB, ABC) | postupnosti |
+| Bludisko | vedie lienku ku kvietku (bludisko 3×2 až 7×5, vždy nové) | priestorová orientácia |
+| Puzzle | skladá obrázok zvieratka z 2 až 9 dielikov | skladanie, tvary |
+| Písmenká | rovnaké písmenko, veľké a malé, písmenko podľa hlasu, prvé písmenko slova | abeceda |
 | Balóniky | praská balóniky zadanej farby (zrýchľuje sa) | farby, jemná motorika |
-| Omaľovánky | vyberie farbu a vyfarbí obrázok (kvet, rybka, lienka, auto, motýľ) | tvorivosť |
+| Omaľovánky | vyfarbí kvet, rybku, lienku, auto, motýľa | tvorivosť |
+| Zvieratká | vyfarbí mačku, medveďa, prasiatko, žabku, zajka | tvorivosť |
 
-**Predmety:** 16 plastelínových predmetov (jablko, hruška, čerešne, mrkva, hríb, rybka, lienka,
-motýľ, slimák, lopta, balónik, auto, slniečko, strom, kvet, obláčik) v `scripts/clay_objects.gd`.
+**Album nálepiek:** každá dokončená úroveň dá novú plastelínovú nálepku (75 nálepiek). Po dohraní
+sa nálepka zatočí na obrazovke a Sova pochváli. Album je v hlavnom menu aj vo výbere hier.
 
-**Zadarmo / platené:** v každej hre sú prvé 2 úrovne zadarmo (22 úrovní), ostatných 33 odomkne
+**Hudba a zvuky:** pokojná marimbová melódia v slučke a efekty (ťuknutie, zdvihnutie, „plop“ pri
+správnom položení, pochvala, jemný zvuk pri chybe, prasknutie balónika, otočenie kartičky, fanfára,
+trblietky pri nálepke). Všetko je vygenerované vlastným syntetizátorom (`tools/make_audio.py`),
+takže nie sú potrebné cudzie licencie. Hudba sa dá vypnúť tlačidlom s notou v menu a počas
+nahovorenej repliky Sovy sa stíši.
+
+**Predmety:** 27 plastelínových predmetov: ovocie a jedlo (jablko, hruška, čerešne, mrkva, hríb,
+jahoda, zmrzlina), zvieratká (rybka, lienka, motýľ, slimák, mačka, medveď, prasiatko, žaba, kačka,
+zajac), hračky (lopta, balónik, auto, raketa, loďka) a príroda (slniečko, strom, kvet, obláčik, dom).
+
+**Zadarmo / platené:** v každej hre sú prvé 2 úrovne zadarmo (30 úrovní), ostatných 45 odomkne
 jednorazový nákup. Mení sa to konštantou `FREE_PER_CATEGORY` v `levels/level_catalog.gd`.
 
 ## Čo ďalej kostra obsahuje
 
 - **Sova** (`scripts/owl.gd`) sprevádza celou hrou: zadáva úlohy, chváli, povzbudí pri chybe.
-  Všetky repliky (45) sú v `scripts/lines.gd`.
-- **Oslava** po dokončení úrovne: plastelínové konfety a hviezdička v menu.
+  Všetky repliky (99) sú v `scripts/lines.gd`.
 - **Jednorazový nákup** (`autoload/store.gd`) a tlačidlo „Obnoviť nákupy“, ktoré Apple vyžaduje.
 - **Rodičovská brána** (`scripts/parental_gate.gd`): príklad na násobenie pred obchodom (požiadavka Apple pre detské aplikácie).
-- **Ukladanie postupu** (`autoload/game_state.gd`).
+- **Ukladanie postupu** (`autoload/game_state.gd`) a nastavení zvuku (`autoload/sfx.gd`).
 - **Plastelínový vzhľad** (`shaders/clay.gdshader`): nepravidelné okraje, vypuklý povrch, hrbolčeky,
   odtlačky prstov a mäkké tiene. Všetko sa kreslí v reálnom čase, bez obrázkov.
 - **Písmo** Baloo 2 (licencia SIL OFL, `fonts/`).
@@ -58,9 +73,10 @@ jednorazový nákup. Mení sa to konštantou `FREE_PER_CATEGORY` v `levels/level
 2. Spusti klávesom F5. Myš sa správa ako dotyk.
 3. Mimo iOS je nákup **simulovaný** (v debug režime vždy uspeje), takže sa dá testovať aj v editore.
 
-Automatický test (prejde menu, simulovaný nákup a automaticky vyrieši všetkých 55 úrovní):
+Automatický test (prejde menu, simulovaný nákup, automaticky vyrieši všetkých 75 úrovní a skontroluje album):
 ```
 godot --headless --path . res://tools/smoke_test.tscn
+godot --headless --path . res://tools/smoke_test.tscn -- "" puzzle   # len jedna hra
 ```
 
 ## Ďalšie kroky
@@ -92,13 +108,14 @@ Nová replika sa pridáva len do `scripts/lines.gd`.
 ## Štruktúra
 
 ```
-autoload/   GameState (postup, odomknutie), Store (nákupy)
+autoload/   GameState (postup, odomknutie), Store (nákupy), Sfx (hudba a zvuky)
 levels/     LevelCatalog – hry a ich úrovne
-scenes/     main_menu, level_select (výber hry a úrovne), level (spúšťa minihru)
+scenes/     main_menu, level_select (výber hry a úrovne), level (spúšťa minihru), album (nálepky)
 scripts/    Owl, ClayShape, ClayObjects (predmety), Lines (repliky), Palette, UI, ParentalGate, ShopPanel
 scripts/minigames/  jednotlivé minihry (spoločný základ minigame.gd)
 shaders/    plastelínový shader tvarov a pozadia
 fonts/      písmo Baloo 2 (OFL)
-tools/      smoke_test – automatický test, generate_voice.py – dabing cez ElevenLabs
-audio/voice nahrávky hlasu Sovy
+tools/      smoke_test – automatický test, generate_voice.py – dabing cez ElevenLabs,
+            make_audio.py – generovanie hudby a zvukov
+audio/      voice/ – hlas Sovy, sfx/ – zvukové efekty, music/ – hudba
 ```

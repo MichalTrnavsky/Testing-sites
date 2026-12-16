@@ -54,6 +54,7 @@ func start() -> void:
 
 
 func _flip(c: Node2D, show_face: bool) -> void:
+	Sfx.play("flip")
 	var t := c.create_tween()
 	t.tween_property(c, "scale:x", 0.0, 0.12)
 	t.tween_callback(func():

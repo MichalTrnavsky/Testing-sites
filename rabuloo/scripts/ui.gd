@@ -37,6 +37,7 @@ static func clay_button(text: String, color: Color, min_size := Vector2(220, 140
 	var bg := add_clay_bg(b, color)
 	b.set_meta("clay_bg", bg)
 	b.set_meta("clay_color", color)
+	b.pressed.connect(func(): Sfx.play("click"))
 	b.button_down.connect(func():
 		b.pivot_offset = b.size / 2
 		b.scale = Vector2(0.93, 0.93)

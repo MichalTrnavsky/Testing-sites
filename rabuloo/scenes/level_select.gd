@@ -23,13 +23,18 @@ func _ready() -> void:
 	add_child(parents)
 
 	_grid = GridContainer.new()
-	_grid.columns = 4
-	_grid.add_theme_constant_override("h_separation", 26)
-	_grid.add_theme_constant_override("v_separation", 26)
+	_grid.columns = 5
+	_grid.add_theme_constant_override("h_separation", 22)
+	_grid.add_theme_constant_override("v_separation", 22)
 	add_child(_grid)
 	_build_grid()
-	var gw := 4 * 250 + 3 * 26
-	_grid.position = Vector2(maxf(300.0, (size.x - gw) / 2.0 + 120.0), 150)
+	var gw := 5 * 236 + 4 * 22
+	_grid.position = Vector2(maxf(40.0, (size.x - gw) / 2.0), 150)
+
+	var album := UI.clay_button("Nálepky", Color("#f5b342"), Vector2(250, 90), 30)
+	album.position = Vector2(size.x - 290 - 270, 30)
+	album.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/album.tscn"))
+	add_child(album)
 
 	_owl = Owl.new()
 	_owl.scale = Vector2(0.75, 0.75)
@@ -46,6 +51,20 @@ func _ready() -> void:
 
 
 static func make_icon(name: String, s: float) -> Node2D:
+	if name.begins_with("letter_"):
+		var n := Node2D.new()
+		var l := Label.new()
+		l.text = name.substr(7)
+		l.add_theme_font_size_override("font_size", int(110 * s))
+		l.add_theme_color_override("font_color", Color("#f5c542"))
+		l.add_theme_color_override("font_outline_color", Color("#b8862a"))
+		l.add_theme_constant_override("outline_size", int(16 * s))
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		l.size = Vector2(200, 160) * s
+		l.position = -l.size / 2.0 + Vector2(0, 6 * s)
+		n.add_child(l)
+		return n
 	if name in SHAPE_ICONS:
 		var c := ClayShape.new()
 		c.kind = name
@@ -60,20 +79,20 @@ func _build_grid() -> void:
 		c.queue_free()
 	for ci in LevelCatalog.CATEGORIES.size():
 		var cat: Dictionary = LevelCatalog.CATEGORIES[ci]
-		var b := UI.clay_button("", Color(cat["color"]), Vector2(250, 220), 34)
+		var b := UI.clay_button("", Color(cat["color"]), Vector2(236, 200), 34)
 		b.pressed.connect(_open_category.bind(ci))
-		var icon := make_icon(cat["icon"], 0.72)
-		icon.position = Vector2(125, 88)
+		var icon := make_icon(cat["icon"], 0.68)
+		icon.position = Vector2(118, 84)
 		b.add_child(icon)
 		var l := Label.new()
 		l.text = cat["title"]
-		l.add_theme_font_size_override("font_size", 32)
+		l.add_theme_font_size_override("font_size", 30)
 		l.add_theme_color_override("font_color", Color.WHITE)
 		l.add_theme_color_override("font_outline_color", Color(cat["color"]).darkened(0.45))
 		l.add_theme_constant_override("outline_size", 10)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.position = Vector2(0, 150)
-		l.size = Vector2(250, 50)
+		l.position = Vector2(0, 136)
+		l.size = Vector2(236, 50)
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(l)
 		# postup: hviezdičky za dokončené úrovne
@@ -84,7 +103,7 @@ func _build_grid() -> void:
 			st.color = Color("#f5c542")
 			st.radius = 13
 			st.shadow_strength = 0.5
-			st.position = Vector2(30 + k * 28, 28)
+			st.position = Vector2(28 + k * 26, 26)
 			b.add_child(st)
 		_grid.add_child(b)
 

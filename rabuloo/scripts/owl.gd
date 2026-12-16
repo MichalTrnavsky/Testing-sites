@@ -115,6 +115,7 @@ func speak(text: String, voice_key := "") -> void:
 	if stream:
 		_audio.stream = stream
 		_audio.play()
+		Sfx.duck(true)
 	else:
 		# Bez nahrávky: bublina zmizne po čase podľa dĺžky textu.
 		var timer := get_tree().create_timer(2.0 + text.length() * 0.06)
@@ -135,6 +136,8 @@ func _find_voice(key: String) -> AudioStream:
 
 
 func _on_done() -> void:
+	if _audio.stream != null:
+		Sfx.duck(false)
 	_bubble.visible = false
 	finished_speaking.emit()
 

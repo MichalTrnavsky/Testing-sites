@@ -1,15 +1,17 @@
 extends Node
-## Automatický test: menu, výber hier, nákup a potom VŠETKY úrovne všetkých minihier
+## Automatický test: menu, výber hier, nákup, VŠETKY úrovne všetkých minihier a album
 ## (každú vyrieši automaticky a overí, že sa započíta ako dokončená).
 ## Spustenie: godot --path . res://tools/smoke_test.tscn -- [priečinok_na_snímky]
 
 var _shots := ""
 var _fails := 0
+var _only := ""
 
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	_shots = args[0] if args.size() > 0 else ""
+	_only = args[1] if args.size() > 1 else ""  # napr. "puzzle" = len úrovne tejto hry
 	GameState.completed.clear()
 	GameState.full_unlocked = false
 	_run.call_deferred()
@@ -54,6 +56,8 @@ func _run() -> void:
 	var shot_done := {}
 	for i in LevelCatalog.count():
 		var lvl := LevelCatalog.get_level(i)
+		if _only != "" and not lvl["id"].begins_with(_only):
+			continue
 		GameState.current_level = i
 		await _goto("res://scenes/level.tscn", 0.5)
 		var scene := get_tree().current_scene
@@ -76,6 +80,10 @@ func _run() -> void:
 
 	await _goto("res://scenes/level_select.tscn", 1.0)
 	await _shot("06_vyber_hry_hviezdy")
+	await _goto("res://scenes/album.tscn", 1.5)
+	await _shot("07_album")
+	if _only == "":
+		_check(GameState.sticker_count() == LevelCatalog.count(), "album má obsahovať všetky nálepky")
 
 	print("SMOKE TEST: ", "OK" if _fails == 0 else "%d CHÝB" % _fails)
 	get_tree().quit(_fails)

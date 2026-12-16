@@ -25,9 +25,21 @@ func is_completed(index: int) -> bool:
 	return completed.has(LevelCatalog.get_level(index)["id"])
 
 
-func complete_level(index: int) -> void:
-	completed[LevelCatalog.get_level(index)["id"]] = true
+## Vráti true, ak je úroveň dokončená prvý raz (= nová nálepka).
+func complete_level(index: int) -> bool:
+	var id: String = LevelCatalog.get_level(index)["id"]
+	var first := not completed.has(id)
+	completed[id] = true
 	save_state()
+	return first
+
+
+func sticker_count() -> int:
+	var n := 0
+	for i in LevelCatalog.count():
+		if is_completed(i):
+			n += 1
+	return n
 
 
 func _on_purchase_completed(product_id: String) -> void:

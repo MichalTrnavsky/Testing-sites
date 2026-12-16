@@ -6,7 +6,7 @@ extends Node2D
 const SHADER := preload("res://shaders/clay.gdshader")
 const KINDS := {
 	"circle": 0, "ellipse": 0, "rounded_rect": 1, "square": 1, "triangle": 2,
-	"star": 3, "heart": 4, "lock": 5, "house": 6, "arrow": 7,
+	"star": 3, "heart": 4, "lock": 5, "house": 6, "arrow": 7, "note": 8,
 }
 
 ## circle, ellipse, square, rounded_rect, triangle, star, heart, lock, house, arrow

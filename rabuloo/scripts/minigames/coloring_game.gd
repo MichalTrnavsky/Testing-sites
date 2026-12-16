@@ -37,6 +37,8 @@ func start() -> void:
 
 
 func _select(c: String) -> void:
+	if c != _current:
+		Sfx.play("pick")
 	_current = c
 	for sw in _swatches:
 		var on: bool = sw.get_meta("name") == c
@@ -53,6 +55,7 @@ func _on_press(pos: Vector2) -> void:
 	if p == null:
 		return
 	p.color = Palette.c(_current)
+	Sfx.play("splat")
 	squish(p)
 	_painted[p] = true
 	if _painted.size() >= _parts.size() and not done:

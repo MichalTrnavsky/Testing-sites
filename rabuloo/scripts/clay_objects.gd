@@ -5,13 +5,23 @@ extends RefCounted
 ## Kúsky s meta "main" majú hlavnú farbu (dá sa zmeniť cez tint),
 ## kúsky s meta "fixed" sa pri vyfarbovaní nemenia (oči a pod.).
 
-const FOOD := ["apple", "pear", "cherry", "carrot", "mushroom"]
-const ANIMALS := ["fish", "ladybug", "butterfly", "snail"]
-const TOYS := ["ball", "balloon", "car"]
+const FOOD := ["apple", "pear", "cherry", "carrot", "mushroom", "strawberry", "icecream"]
+const ANIMALS := ["fish", "ladybug", "butterfly", "snail", "cat", "bear", "pig", "frog", "duck", "rabbit"]
+const TOYS := ["ball", "balloon", "car", "rocket", "boat"]
 const NATURE := ["sun", "tree", "flower", "cloud"]
 const GROUPS := {"food": FOOD, "animals": ANIMALS, "toys": TOYS, "nature": NATURE}
 ## Predmety, ktorým sa dá zmeniť hlavná farba.
 const TINTABLE := ["ball", "balloon", "car", "flower", "fish"]
+
+## Slovenské názvy predmetov (pre hru s písmenkami).
+const NAMES := {
+	"apple": "jablko", "pear": "hruška", "cherry": "čerešne", "carrot": "mrkva", "mushroom": "hríb",
+	"strawberry": "jahoda", "icecream": "zmrzlina", "fish": "rybka", "ladybug": "lienka",
+	"butterfly": "motýľ", "snail": "slimák", "cat": "mačka", "bear": "medveď", "pig": "prasiatko",
+	"frog": "žaba", "duck": "kačka", "rabbit": "zajac", "ball": "lopta", "balloon": "balónik",
+	"car": "auto", "rocket": "raketa", "boat": "loďka", "sun": "slniečko", "tree": "strom",
+	"flower": "kvet", "cloud": "obláčik", "house": "dom",
+}
 
 const DARK := Color("#3a2a22")
 const WHITE := Color("#fbf7f0")
@@ -185,5 +195,94 @@ static func _build(name: String, r: Node2D) -> void:
 			_p(r, "triangle", Color("#d9634e"), Vector2(0, -28), 50)
 			_p(r, "rounded_rect", WOOD, Vector2(14, 36), 0, Vector2(10, 16))
 			_p(r, "rounded_rect", Color("#bfe3f5"), Vector2(-16, 14), 0, Vector2(10, 10))
+		"cat":
+			var c := Color("#f59a42")
+			_p(r, "triangle", c, Vector2(-30, -38), 22, Vector2.ZERO, -0.35, "main")
+			_p(r, "triangle", c, Vector2(30, -38), 22, Vector2.ZERO, 0.35, "main")
+			_p(r, "circle", c, Vector2(0, 2), 48, Vector2.ZERO, 0, "main")
+			_p(r, "ellipse", WHITE, Vector2(-10, 20), 0, Vector2(13, 10))
+			_p(r, "ellipse", WHITE, Vector2(10, 20), 0, Vector2(13, 10))
+			_p(r, "ellipse", DARK, Vector2(-17, -6), 0, Vector2(6, 9), 0, "fixed")
+			_p(r, "ellipse", DARK, Vector2(17, -6), 0, Vector2(6, 9), 0, "fixed")
+			_p(r, "triangle", Color("#f08bb4"), Vector2(0, 11), 6, Vector2.ZERO, PI, "fixed")
+			for sx in [-1, 1]:
+				for k in 2:
+					_p(r, "rounded_rect", DARK, Vector2(sx * 36, 15 + k * 9), 0, Vector2(13, 1.4), sx * (0.12 - k * 0.24), "fixed")
+		"bear":
+			var b := Color("#9a6440")
+			_p(r, "circle", b, Vector2(-34, -34), 16)
+			_p(r, "circle", b, Vector2(34, -34), 16)
+			_p(r, "circle", Color("#c99a6e"), Vector2(-34, -34), 8)
+			_p(r, "circle", Color("#c99a6e"), Vector2(34, -34), 8)
+			_p(r, "circle", b, Vector2(0, 2), 47, Vector2.ZERO, 0, "main")
+			_p(r, "ellipse", Color("#e2c49a"), Vector2(0, 18), 0, Vector2(22, 17))
+			_p(r, "ellipse", DARK, Vector2(0, 10), 0, Vector2(9, 6), 0, "fixed")
+			_p(r, "circle", DARK, Vector2(-17, -8), 6, Vector2.ZERO, 0, "fixed")
+			_p(r, "circle", DARK, Vector2(17, -8), 6, Vector2.ZERO, 0, "fixed")
+		"pig":
+			var pk := Color("#f5a3b5")
+			_p(r, "triangle", pk.darkened(0.1), Vector2(-30, -36), 17, Vector2.ZERO, -0.45)
+			_p(r, "triangle", pk.darkened(0.1), Vector2(30, -36), 17, Vector2.ZERO, 0.45)
+			_p(r, "circle", pk, Vector2(0, 2), 47, Vector2.ZERO, 0, "main")
+			_p(r, "ellipse", Color("#e8869c"), Vector2(0, 14), 0, Vector2(19, 13))
+			_p(r, "ellipse", DARK, Vector2(-6, 14), 0, Vector2(3, 5), 0, "fixed")
+			_p(r, "ellipse", DARK, Vector2(6, 14), 0, Vector2(3, 5), 0, "fixed")
+			_p(r, "circle", DARK, Vector2(-18, -10), 5.5, Vector2.ZERO, 0, "fixed")
+			_p(r, "circle", DARK, Vector2(18, -10), 5.5, Vector2.ZERO, 0, "fixed")
+		"frog":
+			var g := Color("#6cc070")
+			_p(r, "circle", g, Vector2(-24, -30), 17, Vector2.ZERO, 0, "main")
+			_p(r, "circle", g, Vector2(24, -30), 17, Vector2.ZERO, 0, "main")
+			_p(r, "ellipse", g, Vector2(0, 8), 0, Vector2(52, 38), 0, "main")
+			for sx in [-1, 1]:
+				_p(r, "circle", WHITE, Vector2(sx * 24, -32), 10, Vector2.ZERO, 0, "fixed")
+				_p(r, "circle", DARK, Vector2(sx * 24, -31), 5, Vector2.ZERO, 0, "fixed")
+				_p(r, "circle", Color("#f08b9b"), Vector2(sx * 32, 14), 6, Vector2.ZERO, 0, "fixed")
+			_p(r, "ellipse", DARK, Vector2(0, 20), 0, Vector2(24, 2.5), 0, "fixed")
+		"duck":
+			var y := Color("#f5c542")
+			_p(r, "triangle", y.darkened(0.1), Vector2(44, 8), 13, Vector2.ZERO, 1.1, "main")
+			_p(r, "ellipse", y, Vector2(8, 22), 0, Vector2(42, 28), 0, "main")
+			_p(r, "circle", y, Vector2(-20, -18), 25, Vector2.ZERO, 0, "main")
+			_p(r, "ellipse", Color("#f28a2e"), Vector2(-44, -13), 0, Vector2(14, 7))
+			_p(r, "circle", DARK, Vector2(-24, -23), 4.5, Vector2.ZERO, 0, "fixed")
+			_p(r, "ellipse", y.darkened(0.12), Vector2(14, 20), 0, Vector2(20, 12), -0.2)
+		"rabbit":
+			var w := Color("#ece4da")
+			_p(r, "ellipse", w, Vector2(-16, -50), 0, Vector2(11, 30), -0.15, "main")
+			_p(r, "ellipse", w, Vector2(16, -50), 0, Vector2(11, 30), 0.15, "main")
+			_p(r, "ellipse", Color("#f3b3c3"), Vector2(-16, -48), 0, Vector2(5, 20), -0.15)
+			_p(r, "ellipse", Color("#f3b3c3"), Vector2(16, -48), 0, Vector2(5, 20), 0.15)
+			_p(r, "circle", w, Vector2(0, 8), 40, Vector2.ZERO, 0, "main")
+			_p(r, "circle", DARK, Vector2(-14, 0), 5, Vector2.ZERO, 0, "fixed")
+			_p(r, "circle", DARK, Vector2(14, 0), 5, Vector2.ZERO, 0, "fixed")
+			_p(r, "triangle", Color("#f08bb4"), Vector2(0, 14), 6, Vector2.ZERO, PI, "fixed")
+			_p(r, "rounded_rect", WHITE, Vector2(0, 28), 0, Vector2(5, 6), 0, "fixed")
+		"icecream":
+			_p(r, "triangle", Color("#e3b26a"), Vector2(0, 28), 40, Vector2.ZERO, PI)
+			_p(r, "circle", Color("#f08bb4"), Vector2(-17, -12), 26, Vector2.ZERO, 0, "main")
+			_p(r, "circle", Color("#8a5a3b"), Vector2(17, -12), 26)
+			_p(r, "circle", Color("#bfe8c8"), Vector2(0, -34), 25)
+			_p(r, "circle", Color("#d9344a"), Vector2(0, -60), 8)
+		"strawberry":
+			_p(r, "heart", Color("#e8473a"), Vector2(0, 12), 46, Vector2.ZERO, PI, "main")
+			for d in [Vector2(-18, -2), Vector2(16, 0), Vector2(0, 14), Vector2(-14, 26), Vector2(14, 28), Vector2(0, 42)]:
+				_p(r, "ellipse", Color("#f5dc7a"), d, 0, Vector2(2.5, 3.5), 0, "fixed")
+			for a in [-0.9, 0.0, 0.9]:
+				_p(r, "ellipse", LEAF, Vector2(sin(a) * 16, -36 + absf(a) * 4), 0, Vector2(7, 15), a)
+		"rocket":
+			_p(r, "triangle", Color("#f5a742"), Vector2(0, 62), 16, Vector2.ZERO, PI, "fixed")
+			_p(r, "triangle", Color("#e8574a"), Vector2(-26, 32), 17, Vector2.ZERO, -0.35)
+			_p(r, "triangle", Color("#e8574a"), Vector2(26, 32), 17, Vector2.ZERO, 0.35)
+			_p(r, "ellipse", Color("#e6e9ee"), Vector2(0, 2), 0, Vector2(25, 52), 0, "main")
+			_p(r, "triangle", Color("#e8574a"), Vector2(0, -38), 17)
+			_p(r, "circle", Color("#9aa6b2"), Vector2(0, -2), 13)
+			_p(r, "circle", Color("#bfe3f5"), Vector2(0, -2), 9)
+		"boat":
+			_p(r, "ellipse", Color("#7fb6e8"), Vector2(0, 48), 0, Vector2(62, 9), 0, "fixed")
+			_p(r, "rounded_rect", WOOD, Vector2(0, -10), 0, Vector2(3, 40))
+			_p(r, "triangle", WHITE, Vector2(18, -12), 32, Vector2.ZERO, PI / 2)
+			_p(r, "triangle", Color("#e8574a"), Vector2(8, -50), 9, Vector2.ZERO, PI / 2)
+			_p(r, "rounded_rect", Color("#d9634e"), Vector2(0, 32), 0, Vector2(50, 13), 0, "main")
 		_:
 			_p(r, "circle", Color("#e8574a"), Vector2.ZERO, 50, Vector2.ZERO, 0, "main")

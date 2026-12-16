@@ -75,6 +75,7 @@ func _on_press(pos: Vector2) -> void:
 
 
 func _pop(b: Node2D) -> void:
+	Sfx.play("pop", 0.15)
 	_balloons.erase(b)
 	var col: Color = Palette.c(_color)
 	for k in 8:  # plastelínové kúsky

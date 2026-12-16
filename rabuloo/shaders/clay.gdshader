@@ -2,7 +2,7 @@ shader_type canvas_item;
 // Plastelínový vzhľad: tvar je definovaný SDF funkciou, okraje sú nepravidelné
 // (ručne modelované), povrch je vypuklý s jemnými hrbolčekmi a odtlačkami prstov.
 
-uniform int kind = 0; // 0 elipsa, 1 zaoblený obdĺžnik, 2 trojuholník, 3 hviezda, 4 srdce, 5 zámok, 6 domček, 7 šípka
+uniform int kind = 0; // 0 elipsa, 1 zaoblený obdĺžnik, 2 trojuholník, 3 hviezda, 4 srdce, 5 zámok, 6 domček, 7 šípka, 8 nota
 uniform vec4 base_color : source_color = vec4(0.91, 0.34, 0.29, 1.0);
 uniform vec2 half_size = vec2(70.0, 70.0);
 uniform float corner = 20.0;
@@ -101,6 +101,13 @@ float sdf(vec2 p) {
 		vec2 q = vec2(p.y, -(p.x - r * 0.3));
 		float head = sd_tri(q, r * 0.5) - r * 0.1;
 		return min(shaft, head);
+	}
+	if (kind == 8) { // nota
+		float head = sd_ellipse(p - vec2(-r * 0.28, r * 0.5), vec2(r * 0.34, r * 0.26));
+		float stem = sd_box(p - vec2(r * 0.02, -r * 0.05), vec2(r * 0.08, r * 0.56), r * 0.05);
+		vec2 q = p - vec2(r * 0.3, -r * 0.45);
+		float flag = sd_ellipse(vec2(q.x * 0.8 + q.y * 0.6, -q.x * 0.6 + q.y * 0.8), vec2(r * 0.3, r * 0.13));
+		return min(min(head, stem), flag);
 	}
 	return length(p) - r;
 }

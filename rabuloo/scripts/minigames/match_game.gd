@@ -175,6 +175,7 @@ func _on_press(pos: Vector2) -> void:
 			_drag_off = it.position - pos
 			move_child(it, -1)
 			it.create_tween().tween_property(it, "scale", Vector2(1.15, 1.15), 0.12)
+			Sfx.play("pick")
 			return
 
 
@@ -215,6 +216,7 @@ func _place(it: Node2D, target: Node2D) -> void:
 	tw.tween_property(it, "position", dest, 0.15)
 	tw.tween_property(it, "scale", Vector2(1.2, 0.8), 0.08)
 	tw.tween_property(it, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	Sfx.play("snap")
 	_left -= 1
 	if _left <= 0:
 		busy = true
