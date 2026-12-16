@@ -1,0 +1,69 @@
+# Rabuloo
+
+2D vzdelávacia hra pre deti do 6 rokov pre iOS. Dieťa hrou sprevádza Sova.
+Engine: **Godot 4.5** (zadarmo, open source).
+
+| Menu | Výber úrovní | Úroveň |
+|---|---|---|
+| ![](docs/screenshots/1_menu.png) | ![](docs/screenshots/2_vyber_urovni.png) | ![](docs/screenshots/3_uroven.png) |
+
+| Rodičovská brána | Odomknutie hry |
+|---|---|
+| ![](docs/screenshots/5_rodicovska_brana.png) | ![](docs/screenshots/6_obchod.png) |
+
+## Čo kostra obsahuje
+
+- **Hlavné menu → výber úrovní → úroveň**, tlačidlo domov na každej obrazovke.
+- **Sova** (`scripts/owl.gd`): hovorí cez bublinu a prehráva nahrávku hlasu, žmurká, pohupuje sa.
+- **Mechanika ťahania** (`scenes/level.gd`): dieťa ťahá tvar na správne miesto. Ak je miesto
+  zlé, tvar sa vráti späť a Sova povzbudí. Za správne miesto pochváli.
+- **Úrovne ako dáta** (`levels/level_catalog.gd`): novú úroveň pridáš len doplnením záznamu.
+  `"free": true` znamená zadarmo (teraz 1–3), ostatné sa odomknú nákupom (4–6).
+- **Jednorazový nákup** (`autoload/store.gd`): jeden produkt odomkne všetky platené úrovne.
+  Obsahuje aj tlačidlo „Obnoviť nákupy“, ktoré Apple vyžaduje.
+- **Rodičovská brána** (`scripts/parental_gate.gd`): pred obchodom treba vyriešiť príklad
+  na násobenie. Apple to pri detských aplikáciách vyžaduje.
+- **Ukladanie postupu** (`autoload/game_state.gd`): dokončené úrovne (hviezdička) a stav nákupu.
+- **Plastelínový vzhľad, zatiaľ provizórny**: tvary aj Sova sú kreslené kódom (`scripts/clay_shape.gd`).
+
+## Spustenie
+
+1. Stiahni Godot 4.5 z https://godotengine.org a otvor priečinok `rabuloo/` (súbor `project.godot`).
+2. Spusti klávesom F5. Myš sa správa ako dotyk.
+3. Mimo iOS je nákup **simulovaný** (v debug režime vždy uspeje), takže sa dá testovať aj v editore.
+
+Automatický test (prejde všetky obrazovky, úroveň 1 a simulovaný nákup):
+```
+godot --headless --path . res://tools/smoke_test.tscn
+```
+
+## Ďalšie kroky
+
+### Grafika (plastelína)
+Nahraď kreslené tvary obrázkami (`Sprite2D`). Plastelínový vzhľad sa dá získať dvoma spôsobmi:
+- vymodelovať postavičky z plastelíny, odfotiť ich na bielom pozadí a vystrihnúť,
+- alebo ich vymodelovať v 3D programe (napr. Blender) a vyrenderovať s „clay“ materiálom.
+
+### Hlas Sovy
+Nahrávky ulož ako `audio/voice/<kľúč>.ogg`. Bez nahrávky sa zobrazí len bublina.
+Kľúče: `welcome`, `choose_level`, `locked_level`, `unlocked`, `try_again`, `level_done`,
+`praise_1`–`praise_4` a `intro_<id úrovne>` (napr. `intro_farby`).
+
+### iOS export a nákupy
+- Export pre iOS vyžaduje **Mac s Xcode** a **Apple Developer Program** (platí sa ročný poplatok; aktuálnu sumu over u Apple).
+- V App Store Connect vytvor produkt typu **Non-Consumable** a jeho ID zapíš do `FULL_GAME_ID` v `autoload/store.gd`.
+- Pridaj plugin **InAppStore** z repozitára `godotengine/godot-ios-plugins` a pri exporte ho zapni.
+  Kód v `store.gd` je napísaný podľa API tohto pluginu, ale na zariadení ešte **nebol otestovaný**.
+- Pri zaradení do kategórie **Kids** si prečítaj pravidlá Apple App Review Guidelines (časti 1.3 a 5.1.4):
+  žiadne reklamy ani analytika tretích strán a rodičovská brána pred nákupmi a odkazmi mimo aplikácie.
+
+## Štruktúra
+
+```
+autoload/   GameState (postup, odomknutie), Store (nákupy)
+levels/     LevelCatalog – definície úrovní
+scenes/     main_menu, level_select, level
+scripts/    Owl, ClayShape, UI, ParentalGate, ShopPanel
+tools/      smoke_test – automatický test
+audio/voice nahrávky hlasu Sovy
+```

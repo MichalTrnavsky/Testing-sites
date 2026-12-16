@@ -1,0 +1,52 @@
+extends Node
+## Postup hráča a stav odomknutia. Ukladá sa lokálne do user://.
+
+signal unlock_changed
+
+const SAVE_PATH := "user://rabuloo_save.cfg"
+
+var current_level := 0
+var completed: Dictionary = {}  # id úrovne -> true
+var full_unlocked := false
+
+
+func _ready() -> void:
+	load_state()
+	Store.purchase_completed.connect(_on_purchase_completed)
+
+
+func is_unlocked(index: int) -> bool:
+	return full_unlocked or LevelCatalog.get_level(index)["free"]
+
+
+func is_completed(index: int) -> bool:
+	return completed.has(LevelCatalog.get_level(index)["id"])
+
+
+func complete_level(index: int) -> void:
+	completed[LevelCatalog.get_level(index)["id"]] = true
+	save_state()
+
+
+func _on_purchase_completed(product_id: String) -> void:
+	if product_id == Store.FULL_GAME_ID and not full_unlocked:
+		full_unlocked = true
+		save_state()
+		unlock_changed.emit()
+
+
+func save_state() -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("progress", "completed", completed.keys())
+	cfg.set_value("store", "full_unlocked", full_unlocked)
+	cfg.save(SAVE_PATH)
+
+
+func load_state() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(SAVE_PATH) != OK:
+		return
+	completed.clear()
+	for id in cfg.get_value("progress", "completed", []):
+		completed[id] = true
+	full_unlocked = cfg.get_value("store", "full_unlocked", false)

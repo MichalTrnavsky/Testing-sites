@@ -1,0 +1,33 @@
+; Rabuloo – Godot 4 projekt
+config_version=5
+
+[application]
+
+config/name="Rabuloo"
+config/description="Vzdelávacia 2D hra pre deti do 6 rokov so Sovou ako sprievodcom."
+run/main_scene="res://scenes/main_menu.tscn"
+config/features=PackedStringArray("4.5", "Mobile")
+config/icon="res://icon.svg"
+
+[autoload]
+
+GameState="*res://autoload/game_state.gd"
+Store="*res://autoload/store.gd"
+
+[display]
+
+window/size/viewport_width=1440
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=0
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[rendering]
+
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.99, 0.95, 0.86, 1)
