@@ -21,4 +21,4 @@ func _ready() -> void:
 	add_child(play)
 
 	await get_tree().create_timer(0.6).timeout
-	owl.speak("Ahoj! Ja som Sova. Poď sa so mnou hrať!", "welcome")
+	owl.speak(Lines.text("welcome"), "welcome")

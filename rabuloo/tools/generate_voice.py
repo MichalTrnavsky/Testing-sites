@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vygeneruje hlas Sovy cez ElevenLabs API z dubbing/voice_lines.csv do audio/voice/<key>.mp3.
+"""Vygeneruje hlas Sovy cez ElevenLabs API z replík v scripts/lines.gd do audio/voice/<key>.mp3.
 
 Použitie (na svojom počítači, Python 3, bez ďalších knižníc):
     export ELEVENLABS_API_KEY=...            # kľúč z elevenlabs.io → Profile → API Keys
@@ -10,8 +10,8 @@ Použitie (na svojom počítači, Python 3, bez ďalších knižníc):
     python3 tools/generate_voice.py --only welcome praise_1
 """
 import argparse
-import csv
 import json
+import re
 import os
 import sys
 import urllib.error
@@ -20,7 +20,7 @@ from pathlib import Path
 
 API = "https://api.elevenlabs.io/v1"
 ROOT = Path(__file__).resolve().parent.parent
-LINES = ROOT / "dubbing" / "voice_lines.csv"
+LINES = ROOT / "scripts" / "lines.gd"
 OUT = ROOT / "audio" / "voice"
 
 
@@ -59,10 +59,8 @@ def main():
         sys.exit("Chýba ELEVENLABS_VOICE_ID (zisti ho cez --list-voices).")
 
     OUT.mkdir(parents=True, exist_ok=True)
-    with open(LINES, encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-    for row in rows:
-        k, text = row["key"], row["text"]
+    rows = re.findall(r'^\s*"(\w+)":\s*"([^"]*)",', LINES.read_text(encoding="utf-8"), re.M)
+    for k, text in rows:
         if args.only and k not in args.only:
             continue
         target = OUT / f"{k}.mp3"

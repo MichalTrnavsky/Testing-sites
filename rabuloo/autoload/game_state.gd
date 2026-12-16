@@ -6,6 +6,8 @@ signal unlock_changed
 const SAVE_PATH := "user://rabuloo_save.cfg"
 
 var current_level := 0
+var current_category := -1
+var reopen_category := false  # po návrate z úrovne znova otvoriť jej kategóriu
 var completed: Dictionary = {}  # id úrovne -> true
 var full_unlocked := false
 

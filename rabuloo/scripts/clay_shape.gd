@@ -102,3 +102,16 @@ func _draw() -> void:
 	var m := minf(hs.x, hs.y)
 	var ext := hs * 1.08 + Vector2(m, m) * 0.35 + Vector2(16, 20)
 	draw_rect(Rect2(-ext, ext * 2.0), Color.WHITE)
+
+
+## Približný test, či bod (v globálnych súradniciach) leží v tvare.
+func contains_global(p: Vector2) -> bool:
+	var l := to_local(p)
+	var hs := half_size()
+	match kind:
+		"circle", "ellipse":
+			return pow(l.x / hs.x, 2) + pow(l.y / hs.y, 2) <= 1.1
+		"rounded_rect", "square":
+			return absf(l.x) <= hs.x * 1.05 and absf(l.y) <= hs.y * 1.05
+		_:
+			return l.length() <= minf(hs.x, hs.y) * 1.0

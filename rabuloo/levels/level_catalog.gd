@@ -1,132 +1,141 @@
 class_name LevelCatalog
 extends RefCounted
-## Zoznam úrovní. "free": true = zadarmo, ostatné sa odomknú jedným nákupom.
-## Mechanika: dieťa ťahá "items" na "targets" so zhodným "match".
-## Farby sú hex reťazce; "voice" = názov súboru v res://audio/voice/ (bez .ogg).
+## Kategórie (minihry) a ich úrovne. Každá kategória má 5 úrovní so stúpajúcou obtiažnosťou.
+## Prvé FREE_PER_CATEGORY úrovne v každej kategórii sú zadarmo, ostatné odomkne nákup.
+## Obsah úrovní sa pri každom hraní náhodne obmieňa (farby, predmety, počty).
 
-const LEVELS := [
-	{
-		"id": "farby",
-		"title": "Farby",
-		"free": true,
-		"intro": "Daj každú guľôčku do jamky s rovnakou farbou.",
-		"voice": "intro_farby",
-		"items": [
-			{"kind": "circle", "color": "#e8574a", "match": "red"},
-			{"kind": "circle", "color": "#4a8be8", "match": "blue"},
-			{"kind": "circle", "color": "#f5c542", "match": "yellow"},
-		],
-		"targets": [
-			{"kind": "circle", "color": "#e8574a", "match": "red"},
-			{"kind": "circle", "color": "#4a8be8", "match": "blue"},
-			{"kind": "circle", "color": "#f5c542", "match": "yellow"},
-		],
-	},
-	{
-		"id": "tvary",
-		"title": "Tvary",
-		"free": true,
-		"intro": "Nájdi pre každý tvar jeho domček.",
-		"voice": "intro_tvary",
-		"items": [
-			{"kind": "circle", "color": "#6cc070", "match": "circle"},
-			{"kind": "square", "color": "#6cc070", "match": "square"},
-			{"kind": "triangle", "color": "#6cc070", "match": "triangle"},
-		],
-		"targets": [
-			{"kind": "circle", "color": "#9a8f80", "match": "circle"},
-			{"kind": "square", "color": "#9a8f80", "match": "square"},
-			{"kind": "triangle", "color": "#9a8f80", "match": "triangle"},
-		],
-	},
-	{
-		"id": "farby_tvary",
-		"title": "Farby a tvary",
-		"free": true,
-		"intro": "Teraz pozor na farbu aj tvar!",
-		"voice": "intro_farby_tvary",
-		"items": [
-			{"kind": "star", "color": "#f5c542", "match": "star"},
-			{"kind": "heart", "color": "#e8574a", "match": "heart"},
-			{"kind": "square", "color": "#4a8be8", "match": "square"},
-		],
-		"targets": [
-			{"kind": "star", "color": "#f5c542", "match": "star"},
-			{"kind": "heart", "color": "#e8574a", "match": "heart"},
-			{"kind": "square", "color": "#4a8be8", "match": "square"},
-		],
-	},
-	{
-		"id": "styri_tvary",
-		"title": "Štyri tvary",
-		"free": false,
-		"intro": "Štyri tvary, štyri domčeky. Zvládneš to!",
-		"voice": "intro_styri_tvary",
-		"items": [
-			{"kind": "circle", "color": "#b07ae0", "match": "circle"},
-			{"kind": "square", "color": "#b07ae0", "match": "square"},
-			{"kind": "triangle", "color": "#b07ae0", "match": "triangle"},
-			{"kind": "star", "color": "#b07ae0", "match": "star"},
-		],
-		"targets": [
-			{"kind": "circle", "color": "#9a8f80", "match": "circle"},
-			{"kind": "square", "color": "#9a8f80", "match": "square"},
-			{"kind": "triangle", "color": "#9a8f80", "match": "triangle"},
-			{"kind": "star", "color": "#9a8f80", "match": "star"},
-		],
-	},
-	{
-		"id": "hviezdicky",
-		"title": "Hviezdičky",
-		"free": false,
-		"intro": "Hviezdičky sa stratili. Pomôžeme im domov?",
-		"voice": "intro_hviezdicky",
-		"items": [
-			{"kind": "star", "color": "#e8574a", "match": "red"},
-			{"kind": "star", "color": "#4a8be8", "match": "blue"},
-			{"kind": "star", "color": "#6cc070", "match": "green"},
-			{"kind": "star", "color": "#f5c542", "match": "yellow"},
-		],
-		"targets": [
-			{"kind": "star", "color": "#e8574a", "match": "red"},
-			{"kind": "star", "color": "#4a8be8", "match": "blue"},
-			{"kind": "star", "color": "#6cc070", "match": "green"},
-			{"kind": "star", "color": "#f5c542", "match": "yellow"},
-		],
-	},
-	{
-		"id": "srdiecka",
-		"title": "Srdiečka",
-		"free": false,
-		"intro": "Každé srdiečko má svoju farbu.",
-		"voice": "intro_srdiecka",
-		"items": [
-			{"kind": "heart", "color": "#e8574a", "match": "red"},
-			{"kind": "heart", "color": "#f08bb4", "match": "pink"},
-			{"kind": "heart", "color": "#b07ae0", "match": "purple"},
-			{"kind": "heart", "color": "#f59a42", "match": "orange"},
-		],
-		"targets": [
-			{"kind": "heart", "color": "#e8574a", "match": "red"},
-			{"kind": "heart", "color": "#f08bb4", "match": "pink"},
-			{"kind": "heart", "color": "#b07ae0", "match": "purple"},
-			{"kind": "heart", "color": "#f59a42", "match": "orange"},
-		],
-	},
+const FREE_PER_CATEGORY := 2
+
+const CATEGORIES := [
+	{"id": "farby", "title": "Farby", "icon": "balloon", "game": "match", "color": "#e8574a",
+		"levels": [
+			{"mode": "color", "n": 3, "intro": "match_color"},
+			{"mode": "color", "n": 4, "intro": "match_color"},
+			{"mode": "color", "n": 5, "intro": "match_color"},
+			{"mode": "color", "n": 6, "intro": "match_color"},
+			{"mode": "colorshape", "n": 4, "intro": "match_colorshape"},
+		]},
+	{"id": "tvary", "title": "Tvary", "icon": "star", "game": "match", "color": "#4a8be8",
+		"levels": [
+			{"mode": "shape", "n": 3, "intro": "match_shape"},
+			{"mode": "shape", "n": 4, "intro": "match_shape"},
+			{"mode": "shape", "n": 5, "intro": "match_shape"},
+			{"mode": "shape", "n": 5, "multicolor": true, "intro": "match_shape"},
+			{"mode": "colorshape", "n": 6, "intro": "match_colorshape"},
+		]},
+	{"id": "tiene", "title": "Tiene", "icon": "fish", "game": "match", "color": "#8a7a6a",
+		"levels": [
+			{"mode": "shadow", "n": 2, "intro": "match_shadow"},
+			{"mode": "shadow", "n": 3, "intro": "match_shadow"},
+			{"mode": "shadow", "n": 4, "intro": "match_shadow"},
+			{"mode": "shadow", "n": 5, "intro": "match_shadow"},
+			{"mode": "shadow", "n": 6, "intro": "match_shadow"},
+		]},
+	{"id": "triedenie", "title": "Triedenie", "icon": "apple", "game": "match", "color": "#6cc070",
+		"levels": [
+			{"mode": "sort_color", "n": 2, "per_group": 2, "intro": "sort_color"},
+			{"mode": "sort_category", "groups": ["food", "animals"], "per_group": 2, "intro": "sort_category"},
+			{"mode": "sort_color", "n": 3, "per_group": 2, "intro": "sort_color"},
+			{"mode": "sort_category", "groups": ["food", "toys"], "per_group": 3, "intro": "sort_category"},
+			{"mode": "sort_category", "groups": ["food", "animals", "toys"], "per_group": 2, "intro": "sort_category"},
+		]},
+	{"id": "pocitanie", "title": "Počítanie", "icon": "cherry", "game": "count", "color": "#f59a42",
+		"levels": [
+			{"min": 1, "max": 3, "rounds": 3, "intro": "count"},
+			{"min": 1, "max": 4, "rounds": 3, "intro": "count"},
+			{"min": 2, "max": 5, "rounds": 3, "intro": "count"},
+			{"min": 3, "max": 7, "rounds": 3, "intro": "count"},
+			{"min": 5, "max": 10, "rounds": 3, "intro": "count"},
+		]},
+	{"id": "pexeso", "title": "Pexeso", "icon": "ladybug", "game": "memory", "color": "#b07ae0",
+		"levels": [
+			{"pairs": 2, "intro": "memory"},
+			{"pairs": 3, "intro": "memory"},
+			{"pairs": 4, "intro": "memory"},
+			{"pairs": 5, "intro": "memory"},
+			{"pairs": 6, "intro": "memory"},
+		]},
+	{"id": "velkosti", "title": "Veľké a malé", "icon": "mushroom", "game": "size", "color": "#d98b6f",
+		"levels": [
+			{"mode": "big", "n": 3, "rounds": 3},
+			{"mode": "small", "n": 3, "rounds": 3},
+			{"mode": "big", "n": 4, "rounds": 3},
+			{"mode": "order", "n": 3, "rounds": 2},
+			{"mode": "order", "n": 4, "rounds": 2},
+		]},
+	{"id": "nepatri", "title": "Čo nepatrí?", "icon": "snail", "game": "odd", "color": "#5aa8a0",
+		"levels": [
+			{"mode": "object", "n": 3, "rounds": 3, "intro": "odd"},
+			{"mode": "object", "n": 4, "rounds": 3, "intro": "odd"},
+			{"mode": "color", "n": 3, "rounds": 3, "intro": "odd"},
+			{"mode": "color", "n": 4, "rounds": 3, "intro": "odd"},
+			{"mode": "mixed", "n": 5, "rounds": 4, "intro": "odd"},
+		]},
+	{"id": "vzory", "title": "Vzory", "icon": "butterfly", "game": "pattern", "color": "#f08bb4",
+		"levels": [
+			{"pattern": "AB", "kind": "color", "rounds": 3, "intro": "pattern"},
+			{"pattern": "AB", "kind": "object", "rounds": 3, "intro": "pattern"},
+			{"pattern": "AAB", "kind": "color", "rounds": 3, "intro": "pattern"},
+			{"pattern": "ABB", "kind": "object", "rounds": 3, "intro": "pattern"},
+			{"pattern": "ABC", "kind": "object", "rounds": 3, "intro": "pattern"},
+		]},
+	{"id": "baloniky", "title": "Balóniky", "icon": "balloon", "game": "balloons", "color": "#4a8be8",
+		"levels": [
+			{"target": 3, "speed": 110.0, "colors": 2, "interval": 1.3},
+			{"target": 5, "speed": 130.0, "colors": 3, "interval": 1.1},
+			{"target": 6, "speed": 160.0, "colors": 3, "interval": 1.0},
+			{"target": 8, "speed": 190.0, "colors": 4, "interval": 0.9},
+			{"target": 10, "speed": 220.0, "colors": 5, "interval": 0.8},
+		]},
+	{"id": "omalovanky", "title": "Omaľovánky", "icon": "flower", "game": "coloring", "color": "#f5c542",
+		"levels": [
+			{"picture": "flower"},
+			{"picture": "fish"},
+			{"picture": "ladybug"},
+			{"picture": "car"},
+			{"picture": "butterfly"},
+		]},
 ]
+
+static var _levels: Array = []
+
+
+static func _ensure() -> void:
+	if not _levels.is_empty():
+		return
+	for ci in CATEGORIES.size():
+		var cat: Dictionary = CATEGORIES[ci]
+		var lv: Array = cat["levels"]
+		for i in lv.size():
+			var d: Dictionary = lv[i].duplicate()
+			d["id"] = "%s_%d" % [cat["id"], i + 1]
+			d["category"] = ci
+			d["number"] = i + 1
+			d["game"] = cat["game"]
+			d["free"] = i < FREE_PER_CATEGORY
+			_levels.append(d)
 
 
 static func count() -> int:
-	return LEVELS.size()
+	_ensure()
+	return _levels.size()
 
 
 static func get_level(index: int) -> Dictionary:
-	return LEVELS[clampi(index, 0, LEVELS.size() - 1)]
+	_ensure()
+	return _levels[clampi(index, 0, _levels.size() - 1)]
+
+
+## Indexy úrovní v kategórii.
+static func in_category(ci: int) -> Array:
+	_ensure()
+	var out := []
+	for i in _levels.size():
+		if _levels[i]["category"] == ci:
+			out.append(i)
+	return out
 
 
 static func paid_count() -> int:
-	var n := 0
-	for lvl in LEVELS:
-		if not lvl["free"]:
-			n += 1
-	return n
+	_ensure()
+	return _levels.filter(func(l): return not l["free"]).size()
