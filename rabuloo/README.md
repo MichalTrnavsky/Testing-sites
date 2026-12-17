@@ -40,11 +40,15 @@ počty, poradie, bludisko, obrázok v puzzle) sa pri každom hraní náhodne obm
 | Omaľovánky | vyfarbí kvet, rybku, lienku, auto, motýľa | tvorivosť |
 | Zvieratká | vyfarbí mačku, medveďa, prasiatko, žabku, zajka | tvorivosť |
 
-**Jazyky:** slovenčina, čeština, angličtina, nemčina, poľština a maďarčina. Pri prvom spustení sa
+**Jazyky (10):** angličtina, španielčina, francúzština, nemčina, taliančina, portugalčina (brazílska),
+poľština, čeština, slovenčina a maďarčina. Pri prvom spustení sa
 vyberie jazyk zariadenia (inak angličtina) a zmeniť sa dá tlačidlom so skratkou jazyka v hlavnom menu.
 Preložené sú všetky texty, repliky Sovy aj hra Písmenká (každý jazyk má vlastnú sadu písmen a slov).
 Texty sú v `lang/<kód>.gd`; nový jazyk = nový súbor + riadok v `autoload/lang.gd`.
-Preklady som robil sám, **pred vydaním ich treba dať skontrolovať rodeným hovorcom** (najmä poľštinu a maďarčinu).
+Preklady som robil sám, **pred vydaním ich treba dať skontrolovať rodeným hovorcom** (najmä poľštinu, maďarčinu a portugalčinu).
+Jazyky s inými písmami (ruština, čínština, japončina, kórejčina, arabčina) zatiaľ nie sú: písmo Baloo 2 ich nemá.
+
+![](docs/screenshots/19_jazyky.png)
 
 | Nemčina | Angličtina | Maďarčina |
 |---|---|---|
@@ -83,7 +87,7 @@ jednorazový nákup. Mení sa to konštantou `FREE_PER_CATEGORY` v `levels/level
 2. Spusti klávesom F5. Myš sa správa ako dotyk.
 3. Mimo iOS je nákup **simulovaný** (v debug režime vždy uspeje), takže sa dá testovať aj v editore.
 
-Automatický test (prejde menu, simulovaný nákup, vyrieši všetkých 75 úrovní, skontroluje album a všetkých 6 jazykov):
+Automatický test (prejde menu, simulovaný nákup, vyrieši všetkých 75 úrovní, skontroluje album a všetkých 10 jazykov):
 ```
 godot --headless --path . res://tools/smoke_test.tscn
 godot --headless --path . res://tools/smoke_test.tscn -- "" puzzle   # len jedna hra
@@ -104,7 +108,7 @@ export ELEVENLABS_API_KEY=tvoj_kluc
 python3 tools/generate_voice.py --list-voices          # vyber hlas
 export ELEVENLABS_VOICE_ID=id_hlasu
 python3 tools/generate_voice.py --lang sk              # audio/voice/sk/<kľúč>.mp3
-python3 tools/generate_voice.py --lang all             # všetkých 6 jazykov
+python3 tools/generate_voice.py --lang all             # všetkých 10 jazykov
 ```
 Hra nahrávky načíta automaticky podľa zvoleného jazyka (`.mp3`, `.ogg` aj `.wav`). Bez nahrávky sa zobrazí len bublina.
 
@@ -120,7 +124,7 @@ Hra nahrávky načíta automaticky podľa zvoleného jazyka (`.mp3`, `.ogg` aj `
 
 ```
 autoload/   Lang (jazyky), GameState (postup, odomknutie), Store (nákupy), Sfx (hudba a zvuky)
-lang/       texty a repliky v 6 jazykoch
+lang/       texty a repliky v 10 jazykoch
 levels/     LevelCatalog – hry a ich úrovne
 scenes/     main_menu, level_select (výber hry a úrovne), level (spúšťa minihru), album (nálepky)
 scripts/    Owl, ClayShape, ClayObjects (predmety), Lines, Palette, UI, ParentalGate, ShopPanel

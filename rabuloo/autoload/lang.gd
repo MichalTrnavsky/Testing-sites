@@ -4,7 +4,7 @@ extends Node
 
 signal changed
 
-const ORDER := ["sk", "cs", "en", "de", "pl", "hu"]
+const ORDER := ["en", "es", "fr", "de", "it", "pt", "pl", "cs", "sk", "hu"]
 const DATA := {
 	"sk": preload("res://lang/sk.gd"),
 	"cs": preload("res://lang/cs.gd"),
@@ -12,6 +12,10 @@ const DATA := {
 	"de": preload("res://lang/de.gd"),
 	"pl": preload("res://lang/pl.gd"),
 	"hu": preload("res://lang/hu.gd"),
+	"fr": preload("res://lang/fr.gd"),
+	"es": preload("res://lang/es.gd"),
+	"it": preload("res://lang/it.gd"),
+	"pt": preload("res://lang/pt.gd"),
 }
 const FALLBACK := "en"
 const SETTINGS := "user://rabuloo_settings.cfg"

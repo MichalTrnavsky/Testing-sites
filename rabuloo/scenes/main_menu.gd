@@ -69,17 +69,17 @@ func _open_languages() -> void:
 	UI.add_clay_bg(pc, Color("#fff6e8"), 60.0)
 	center.add_child(pc)
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 26)
+	box.add_theme_constant_override("separation", 20)
 	pc.add_child(box)
-	box.add_child(UI.title(Lang.t("ui_language"), 64))
+	box.add_child(UI.title(Lang.t("ui_language"), 56))
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 22)
-	grid.add_theme_constant_override("v_separation", 22)
+	grid.add_theme_constant_override("v_separation", 16)
 	box.add_child(grid)
 	for c in Lang.ORDER:
 		var col := Color("#6cc070") if c == Lang.code else Color("#8fa3b8")
-		var b := UI.clay_button(Lang.name_of(c), col, Vector2(330, 110), 40)
+		var b := UI.clay_button(Lang.name_of(c), col, Vector2(320, 96), 38)
 		b.pressed.connect(func():
 			Lang.set_language(c)
 			get_tree().reload_current_scene())

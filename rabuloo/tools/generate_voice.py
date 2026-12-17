@@ -6,7 +6,7 @@ Použitie (na svojom počítači, Python 3, bez ďalších knižníc):
     python3 tools/generate_voice.py --list-voices
     export ELEVENLABS_VOICE_ID=...           # vybraný hlas
     python3 tools/generate_voice.py --lang sk          # vygeneruje chýbajúce slovenské nahrávky
-    python3 tools/generate_voice.py --lang all         # všetky jazyky (sk, cs, en, de, pl, hu)
+    python3 tools/generate_voice.py --lang all         # všetky jazyky
     python3 tools/generate_voice.py --force  # pregeneruje všetky
     python3 tools/generate_voice.py --only welcome praise_1
 """
@@ -21,7 +21,7 @@ from pathlib import Path
 
 API = "https://api.elevenlabs.io/v1"
 ROOT = Path(__file__).resolve().parent.parent
-LANGS = ["sk", "cs", "en", "de", "pl", "hu"]
+LANGS = ["en", "es", "fr", "de", "it", "pt", "pl", "cs", "sk", "hu"]
 
 
 def request(path, key, body=None):

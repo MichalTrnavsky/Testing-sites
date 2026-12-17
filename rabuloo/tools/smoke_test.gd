@@ -92,6 +92,10 @@ func _run() -> void:
 		for ci in LevelCatalog.CATEGORIES.size():
 			if LevelCatalog.CATEGORIES[ci]["id"] == "pismenka":
 				letters_ci = ci
+		await _goto("res://scenes/main_menu.tscn", 0.4)
+		get_tree().current_scene._open_languages()
+		await get_tree().create_timer(0.5).timeout
+		await _shot("19_jazyky")
 		for c in Lang.ORDER:
 			Lang.set_language(c)
 			await _goto("res://scenes/main_menu.tscn", 0.6)
