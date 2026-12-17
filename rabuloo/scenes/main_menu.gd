@@ -15,12 +15,12 @@ func _ready() -> void:
 	owl.position = Vector2(size.x * 0.28, size.y * 0.62)
 	add_child(owl)
 
-	var play := UI.clay_button("Hrať", Color("#6cc070"), Vector2(380, 200), 80)
+	var play := UI.clay_button(Lang.t("ui_play"), Color("#6cc070"), Vector2(380, 200), 80)
 	play.position = Vector2(size.x * 0.7 - 190, size.y * 0.6 - 100)
 	play.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/level_select.tscn"))
 	add_child(play)
 
-	var album := UI.clay_button("Nálepky", Color("#f5b342"), Vector2(300, 110), 40)
+	var album := UI.clay_button(Lang.t("ui_stickers"), Color("#f5b342"), Vector2(300, 110), 40)
 	album.position = Vector2(size.x * 0.7 - 150, size.y * 0.6 + 140)
 	album.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/album.tscn"))
 	add_child(album)
@@ -41,5 +41,46 @@ func _ready() -> void:
 		paint.call())
 	add_child(music)
 
+	var lang := UI.clay_button(Lang.code.to_upper(), Color("#6cb3a8"), Vector2(120, 120), 44)
+	lang.position = Vector2(30, 30)
+	lang.pressed.connect(_open_languages)
+	add_child(lang)
+
 	await get_tree().create_timer(0.6).timeout
 	owl.speak(Lines.text("welcome"), "welcome")
+
+
+func _open_languages() -> void:
+	var panel := Control.new()
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(panel)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.45)
+	panel.add_child(dim)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var center := CenterContainer.new()
+	panel.add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var pc := PanelContainer.new()
+	var sb := StyleBoxEmpty.new()
+	sb.set_content_margin_all(50)
+	pc.add_theme_stylebox_override("panel", sb)
+	UI.add_clay_bg(pc, Color("#fff6e8"), 60.0)
+	center.add_child(pc)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 26)
+	pc.add_child(box)
+	box.add_child(UI.title(Lang.t("ui_language"), 64))
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 22)
+	grid.add_theme_constant_override("v_separation", 22)
+	box.add_child(grid)
+	for c in Lang.ORDER:
+		var col := Color("#6cc070") if c == Lang.code else Color("#8fa3b8")
+		var b := UI.clay_button(Lang.name_of(c), col, Vector2(330, 110), 40)
+		b.pressed.connect(func():
+			Lang.set_language(c)
+			get_tree().reload_current_scene())
+		grid.add_child(b)

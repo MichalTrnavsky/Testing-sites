@@ -40,6 +40,16 @@ počty, poradie, bludisko, obrázok v puzzle) sa pri každom hraní náhodne obm
 | Omaľovánky | vyfarbí kvet, rybku, lienku, auto, motýľa | tvorivosť |
 | Zvieratká | vyfarbí mačku, medveďa, prasiatko, žabku, zajka | tvorivosť |
 
+**Jazyky:** slovenčina, čeština, angličtina, nemčina, poľština a maďarčina. Pri prvom spustení sa
+vyberie jazyk zariadenia (inak angličtina) a zmeniť sa dá tlačidlom so skratkou jazyka v hlavnom menu.
+Preložené sú všetky texty, repliky Sovy aj hra Písmenká (každý jazyk má vlastnú sadu písmen a slov).
+Texty sú v `lang/<kód>.gd`; nový jazyk = nový súbor + riadok v `autoload/lang.gd`.
+Preklady som robil sám, **pred vydaním ich treba dať skontrolovať rodeným hovorcom** (najmä poľštinu a maďarčinu).
+
+| Nemčina | Angličtina | Maďarčina |
+|---|---|---|
+| ![](docs/screenshots/21_vyber_de.png) | ![](docs/screenshots/21_vyber_en.png) | ![](docs/screenshots/20_menu_hu.png) |
+
 **Album nálepiek:** každá dokončená úroveň dá novú plastelínovú nálepku (75 nálepiek). Po dohraní
 sa nálepka zatočí na obrazovke a Sova pochváli. Album je v hlavnom menu aj vo výbere hier.
 
@@ -59,7 +69,7 @@ jednorazový nákup. Mení sa to konštantou `FREE_PER_CATEGORY` v `levels/level
 ## Čo ďalej kostra obsahuje
 
 - **Sova** (`scripts/owl.gd`) sprevádza celou hrou: zadáva úlohy, chváli, povzbudí pri chybe.
-  Všetky repliky (99) sú v `scripts/lines.gd`.
+  Repliky sú v `lang/<kód>.gd` (cca 120 replík v každom jazyku).
 - **Jednorazový nákup** (`autoload/store.gd`) a tlačidlo „Obnoviť nákupy“, ktoré Apple vyžaduje.
 - **Rodičovská brána** (`scripts/parental_gate.gd`): príklad na násobenie pred obchodom (požiadavka Apple pre detské aplikácie).
 - **Ukladanie postupu** (`autoload/game_state.gd`) a nastavení zvuku (`autoload/sfx.gd`).
@@ -73,7 +83,7 @@ jednorazový nákup. Mení sa to konštantou `FREE_PER_CATEGORY` v `levels/level
 2. Spusti klávesom F5. Myš sa správa ako dotyk.
 3. Mimo iOS je nákup **simulovaný** (v debug režime vždy uspeje), takže sa dá testovať aj v editore.
 
-Automatický test (prejde menu, simulovaný nákup, automaticky vyrieši všetkých 75 úrovní a skontroluje album):
+Automatický test (prejde menu, simulovaný nákup, vyrieši všetkých 75 úrovní, skontroluje album a všetkých 6 jazykov):
 ```
 godot --headless --path . res://tools/smoke_test.tscn
 godot --headless --path . res://tools/smoke_test.tscn -- "" puzzle   # len jedna hra
@@ -87,15 +97,16 @@ Ak budeš chcieť zložitejšie postavičky (zvieratká, ovocie), dajú sa nahra
 skutočných plastelínových modelov (`Sprite2D`). Kreslené tvary pritom môžu zostať pre tlačidlá a jamky.
 
 ### Hlas Sovy (ElevenLabs)
-Všetky repliky sú v `scripts/lines.gd`. Vygeneruješ ich na svojom počítači:
+Repliky sú v `lang/<kód>.gd` (texty s kľúčmi `ui_`, `cat_`, `obj_` sú na obrazovke a nenahrávajú sa).
+Vygeneruješ ich na svojom počítači:
 ```
 export ELEVENLABS_API_KEY=tvoj_kluc
-python3 tools/generate_voice.py --list-voices      # vyber hlas
+python3 tools/generate_voice.py --list-voices          # vyber hlas
 export ELEVENLABS_VOICE_ID=id_hlasu
-python3 tools/generate_voice.py                    # vytvorí audio/voice/<kľúč>.mp3
+python3 tools/generate_voice.py --lang sk              # audio/voice/sk/<kľúč>.mp3
+python3 tools/generate_voice.py --lang all             # všetkých 6 jazykov
 ```
-Hra nahrávky načíta automaticky (podporuje `.mp3`, `.ogg` aj `.wav`). Bez nahrávky sa zobrazí len bublina.
-Nová replika sa pridáva len do `scripts/lines.gd`.
+Hra nahrávky načíta automaticky podľa zvoleného jazyka (`.mp3`, `.ogg` aj `.wav`). Bez nahrávky sa zobrazí len bublina.
 
 ### iOS export a nákupy
 - Export pre iOS vyžaduje **Mac s Xcode** a **Apple Developer Program** (platí sa ročný poplatok; aktuálnu sumu over u Apple).
@@ -108,10 +119,11 @@ Nová replika sa pridáva len do `scripts/lines.gd`.
 ## Štruktúra
 
 ```
-autoload/   GameState (postup, odomknutie), Store (nákupy), Sfx (hudba a zvuky)
+autoload/   Lang (jazyky), GameState (postup, odomknutie), Store (nákupy), Sfx (hudba a zvuky)
+lang/       texty a repliky v 6 jazykoch
 levels/     LevelCatalog – hry a ich úrovne
 scenes/     main_menu, level_select (výber hry a úrovne), level (spúšťa minihru), album (nálepky)
-scripts/    Owl, ClayShape, ClayObjects (predmety), Lines (repliky), Palette, UI, ParentalGate, ShopPanel
+scripts/    Owl, ClayShape, ClayObjects (predmety), Lines, Palette, UI, ParentalGate, ShopPanel
 scripts/minigames/  jednotlivé minihry (spoločný základ minigame.gd)
 shaders/    plastelínový shader tvarov a pozadia
 fonts/      písmo Baloo 2 (OFL)

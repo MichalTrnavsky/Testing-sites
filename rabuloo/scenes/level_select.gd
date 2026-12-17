@@ -17,7 +17,7 @@ func _ready() -> void:
 	home.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main_menu.tscn"))
 	add_child(home)
 
-	var parents := UI.clay_button("Pre rodičov", Color("#8fa3b8"), Vector2(260, 90), 30)
+	var parents := UI.clay_button(Lang.t("ui_parents"), Color("#8fa3b8"), Vector2(260, 90), 30)
 	parents.position = Vector2(size.x - 290, 30)
 	parents.pressed.connect(_open_shop)
 	add_child(parents)
@@ -31,7 +31,7 @@ func _ready() -> void:
 	var gw := 5 * 236 + 4 * 22
 	_grid.position = Vector2(maxf(40.0, (size.x - gw) / 2.0), 150)
 
-	var album := UI.clay_button("Nálepky", Color("#f5b342"), Vector2(250, 90), 30)
+	var album := UI.clay_button(Lang.t("ui_stickers"), Color("#f5b342"), Vector2(250, 90), 30)
 	album.position = Vector2(size.x - 290 - 270, 30)
 	album.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/album.tscn"))
 	add_child(album)
@@ -85,7 +85,7 @@ func _build_grid() -> void:
 		icon.position = Vector2(118, 84)
 		b.add_child(icon)
 		var l := Label.new()
-		l.text = cat["title"]
+		l.text = Lang.t("cat_" + cat["id"])
 		l.add_theme_font_size_override("font_size", 30)
 		l.add_theme_color_override("font_color", Color.WHITE)
 		l.add_theme_color_override("font_outline_color", Color(cat["color"]).darkened(0.45))
@@ -94,6 +94,7 @@ func _build_grid() -> void:
 		l.position = Vector2(0, 136)
 		l.size = Vector2(236, 50)
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		UI.fit_label(l, 214)
 		b.add_child(l)
 		# postup: hviezdičky za dokončené úrovne
 		var done := LevelCatalog.in_category(ci).filter(func(i): return GameState.is_completed(i)).size()
@@ -132,7 +133,7 @@ func _open_category(ci: int) -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 30)
 	pc.add_child(box)
-	box.add_child(UI.title(cat["title"], 72))
+	box.add_child(UI.title(Lang.t("cat_" + cat["id"]), 72))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 24)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -160,7 +161,7 @@ func _open_category(ci: int) -> void:
 			star.position = Vector2(140, 32)
 			b.add_child(star)
 		row.add_child(b)
-	var close := UI.clay_button("Späť", Color("#d98b6f"), Vector2(220, 100), 40)
+	var close := UI.clay_button(Lang.t("ui_back"), Color("#d98b6f"), Vector2(220, 100), 40)
 	close.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	close.pressed.connect(func(): _panel.queue_free(); _panel = null)
 	box.add_child(close)

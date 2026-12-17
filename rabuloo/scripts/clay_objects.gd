@@ -13,16 +13,6 @@ const GROUPS := {"food": FOOD, "animals": ANIMALS, "toys": TOYS, "nature": NATUR
 ## Predmety, ktorým sa dá zmeniť hlavná farba.
 const TINTABLE := ["ball", "balloon", "car", "flower", "fish"]
 
-## Slovenské názvy predmetov (pre hru s písmenkami).
-const NAMES := {
-	"apple": "jablko", "pear": "hruška", "cherry": "čerešne", "carrot": "mrkva", "mushroom": "hríb",
-	"strawberry": "jahoda", "icecream": "zmrzlina", "fish": "rybka", "ladybug": "lienka",
-	"butterfly": "motýľ", "snail": "slimák", "cat": "mačka", "bear": "medveď", "pig": "prasiatko",
-	"frog": "žaba", "duck": "kačka", "rabbit": "zajac", "ball": "lopta", "balloon": "balónik",
-	"car": "auto", "rocket": "raketa", "boat": "loďka", "sun": "slniečko", "tree": "strom",
-	"flower": "kvet", "cloud": "obláčik", "house": "dom",
-}
-
 const DARK := Color("#3a2a22")
 const WHITE := Color("#fbf7f0")
 const LEAF := Color("#5aa84f")

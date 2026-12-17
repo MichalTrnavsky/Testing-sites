@@ -123,3 +123,12 @@ static func clay_title(text: String, size := 150) -> HBoxContainer:
 		l.rotation = randf_range(-0.08, 0.08)
 		row.add_child(l)
 	return row
+
+
+## Zmenší písmo nápisu, aby sa zmestil do šírky (dlhé slová v iných jazykoch).
+static func fit_label(l: Label, max_width: float, min_size := 18) -> void:
+	var font := l.get_theme_font("font")
+	var fs := l.get_theme_font_size("font_size")
+	while fs > min_size and font.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > max_width:
+		fs -= 1
+	l.add_theme_font_size_override("font_size", fs)

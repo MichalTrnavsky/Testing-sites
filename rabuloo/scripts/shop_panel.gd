@@ -27,9 +27,9 @@ func _ready() -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 24)
 	panel.add_child(box)
-	box.add_child(UI.title("Odomknúť celú hru", 64))
+	box.add_child(UI.title(Lang.t("ui_unlock_title"), 64))
 	var desc := Label.new()
-	desc.text = "%s so Sovou.\nJednorazová platba, bez reklám a predplatného." % _levels_text(LevelCatalog.paid_count())
+	desc.text = Lang.t("ui_unlock_desc") % LevelCatalog.paid_count()
 	desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	desc.add_theme_font_size_override("font_size", 36)
 	desc.add_theme_color_override("font_color", Color("#4a3426"))
@@ -42,9 +42,9 @@ func _ready() -> void:
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 20)
-	var restore := UI.clay_button("Obnoviť nákupy", Color("#8fa3b8"), Vector2(320, 100), 34)
+	var restore := UI.clay_button(Lang.t("ui_restore"), Color("#8fa3b8"), Vector2(320, 100), 34)
 	restore.pressed.connect(_on_restore)
-	var close := UI.clay_button("Zavrieť", Color("#c98a7a"), Vector2(220, 100), 34)
+	var close := UI.clay_button(Lang.t("ui_close"), Color("#c98a7a"), Vector2(220, 100), 34)
 	close.pressed.connect(queue_free)
 	row.add_child(restore)
 	row.add_child(close)
@@ -62,43 +62,35 @@ func _ready() -> void:
 	Store.restore_finished.connect(_on_restore_finished)
 	if not Store.is_available():
 		_buy.disabled = true
-		_status.text = "Nákupy nie sú na tomto zariadení dostupné."
-
-
-func _levels_text(n: int) -> String:
-	if n == 1:
-		return "Ďalšia 1 úroveň"
-	if n <= 4:
-		return "Ďalšie %d úrovne" % n
-	return "Ďalších %d úrovní" % n
+		_status.text = Lang.t("ui_unavailable")
 
 
 func _buy_text() -> String:
-	return "Kúpiť" if Store.price_text == "" else "Kúpiť za %s" % Store.price_text
+	return Lang.t("ui_buy") if Store.price_text == "" else Lang.t("ui_buy_price") % Store.price_text
 
 
 func _on_buy() -> void:
 	_buy.disabled = true
-	_status.text = "Spracúvam nákup…"
+	_status.text = Lang.t("ui_processing")
 	Store.buy_full_game()
 
 
 func _on_restore() -> void:
-	_status.text = "Obnovujem nákupy…"
+	_status.text = Lang.t("ui_restoring")
 	Store.restore_purchases()
 
 
 func _on_completed(_id: String) -> void:
-	_status.text = "Ďakujeme! Všetky úrovne sú odomknuté."
+	_status.text = Lang.t("ui_thanks")
 	await get_tree().create_timer(1.2).timeout
 	queue_free()
 
 
 func _on_failed(_id: String, reason: String) -> void:
 	_buy.disabled = false
-	_status.text = "Nákup sa nepodaril (%s)." % reason
+	_status.text = Lang.t("ui_failed") % reason
 
 
 func _on_restore_finished() -> void:
 	if not GameState.full_unlocked:
-		_status.text = "Nenašli sme žiadny predchádzajúci nákup."
+		_status.text = Lang.t("ui_no_restore")

@@ -18,7 +18,7 @@ func _ready() -> void:
 	home.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main_menu.tscn"))
 	add_child(home)
 
-	var title := UI.clay_title("Nálepky", 110)
+	var title := UI.clay_title(Lang.t("ui_stickers"), 110)
 	title.position = Vector2(0, 20)
 	title.size = Vector2(size.x, 160)
 	add_child(title)

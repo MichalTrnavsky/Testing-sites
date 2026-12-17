@@ -14,6 +14,7 @@ func _ready() -> void:
 	_only = args[1] if args.size() > 1 else ""  # napr. "puzzle" = len úrovne tejto hry
 	GameState.completed.clear()
 	GameState.full_unlocked = false
+	Lang.set_language("sk")
 	_run.call_deferred()
 
 
@@ -84,6 +85,33 @@ func _run() -> void:
 	await _shot("07_album")
 	if _only == "":
 		_check(GameState.sticker_count() == LevelCatalog.count(), "album má obsahovať všetky nálepky")
+
+	# jazyky: výber hier a hra Písmenká (najviac závislá od jazyka) v každom jazyku
+	if _only == "" or _only == "lang":
+		var letters_ci := -1
+		for ci in LevelCatalog.CATEGORIES.size():
+			if LevelCatalog.CATEGORIES[ci]["id"] == "pismenka":
+				letters_ci = ci
+		for c in Lang.ORDER:
+			Lang.set_language(c)
+			await _goto("res://scenes/main_menu.tscn", 0.6)
+			await _shot("20_menu_%s" % c)
+			await _goto("res://scenes/level_select.tscn", 0.6)
+			await _shot("21_vyber_%s" % c)
+			Engine.time_scale = 3.0
+			for li in LevelCatalog.in_category(letters_ci):
+				GameState.completed.erase(LevelCatalog.get_level(li)["id"])
+				GameState.current_level = li
+				await _goto("res://scenes/level.tscn", 0.3)
+				get_tree().current_scene.game.auto_solve()
+				var tt := 0.0
+				while not GameState.is_completed(li) and tt < 60.0:
+					await get_tree().create_timer(0.2).timeout
+					tt += 0.2
+				_check(GameState.is_completed(li), "jazyk %s: %s nedokončené" % [c, LevelCatalog.get_level(li)["id"]])
+			Engine.time_scale = 1.0
+			print("  OK  jazyk ", c)
+		Lang.set_language("sk")
 
 	print("SMOKE TEST: ", "OK" if _fails == 0 else "%d CHÝB" % _fails)
 	get_tree().quit(_fails)

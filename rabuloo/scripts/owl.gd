@@ -1,7 +1,7 @@
 class_name Owl
 extends Node2D
 ## Sova – sprievodkyňa hrou, poskladaná z plastelínových kúskov.
-## Hovorí cez bublinu a (ak existuje) nahrávku res://audio/voice/<voice_key>.mp3/.ogg/.wav.
+## Hovorí cez bublinu a (ak existuje) nahrávku res://audio/voice/<jazyk>/<voice_key>.mp3/.ogg/.wav.
 ## Deti do 6 rokov väčšinou nečítajú, preto je hlas dôležitejší ako text.
 
 signal finished_speaking
@@ -129,7 +129,7 @@ func _find_voice(key: String) -> AudioStream:
 	if key == "":
 		return null
 	for ext in VOICE_EXT:
-		var path := "res://audio/voice/%s.%s" % [key, ext]
+		var path := "res://audio/voice/%s/%s.%s" % [Lang.code, key, ext]
 		if ResourceLoader.exists(path):
 			return load(path)
 	return null

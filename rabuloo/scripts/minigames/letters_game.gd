@@ -6,7 +6,6 @@ extends MiniGame
 ##  "first" – na aké písmenko začína slovo (obrázok)
 ## choices: počet možností, rounds
 
-const LETTERS := ["A", "B", "C", "D", "E", "F", "H", "I", "J", "K", "L", "M", "N", "O", "P", "R", "S", "T", "U", "V", "Z"]
 ## Písmenká, ktoré sa deťom pletú – pri ťažších úrovniach sa ponúkajú spolu.
 const SIMILAR := {"E": ["F", "B"], "F": ["E", "P"], "O": ["C", "D"], "C": ["O", "D"], "M": ["N", "V"],
 	"N": ["M", "H"], "P": ["R", "B"], "R": ["P", "B"], "B": ["P", "D"], "D": ["O", "B"], "U": ["V", "O"],
@@ -46,16 +45,17 @@ func _start_round() -> void:
 	var col := Color(COLORS.pick_random())
 
 	if mode == "first":
-		var cands := ClayObjects.NAMES.keys().filter(func(k): return ClayObjects.NAMES[k][0].to_upper() in LETTERS)
+		# len slová, pre ktoré má jazyk repliku "first_<predmet>" (bez dvojhlások ako ch, sz...)
+		var cands := (ClayObjects.all() + ["house"]).filter(func(k): return Lang.has("first_" + k))
 		var obj: String = cands.pick_random()
-		_answer = ClayObjects.NAMES[obj][0].to_upper()
+		_answer = Lang.t("obj_" + obj)[0].to_upper()
 		var o := ClayObjects.make(obj, 1.5)
 		o.position = Vector2(area.get_center().x, top_y)
 		keep(o)
 		pop_in(o)
 		say.emit("first_" + obj)
 	else:
-		_answer = LETTERS.pick_random()
+		_answer = Lang.letters().pick_random()
 		if mode == "say":
 			var hint := ClayShape.new()  # "ucho" – Sova hovorí; na obrazovke len otáznik
 			hint.kind = "circle"
@@ -79,9 +79,9 @@ func _start_round() -> void:
 	var similar: Array = SIMILAR.get(_answer, []).duplicate()
 	similar.shuffle()
 	for x in similar:
-		if opts.size() < n and params.get("tricky", false) and not x in opts:
+		if opts.size() < n and params.get("tricky", false) and not x in opts and x in Lang.letters():
 			opts.append(x)
-	var pool := LETTERS.duplicate()
+	var pool := Lang.letters().duplicate()
 	pool.shuffle()
 	for x in pool:
 		if opts.size() >= n:
