@@ -57,6 +57,7 @@ func _on_press(pos: Vector2) -> void:
 	if picked == null:
 		return
 	if picked == _target():
+		burst(picked.position)
 		var mode: String = params.get("mode", "big")
 		if mode == "order":
 			picked.set_meta("done", true)
@@ -86,3 +87,10 @@ func auto_solve() -> void:
 				# ťukneme do stredu cieľa; menší predmet má prednosť, preto berieme jeho polohu
 				tap(t.position)
 		await wait(0.35)
+
+
+func hint_node() -> Node2D:
+	if _items.is_empty():
+		return null
+	var t := _target()
+	return t if is_instance_valid(t) and not t.has_meta("done") else null

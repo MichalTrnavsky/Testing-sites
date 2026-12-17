@@ -217,6 +217,7 @@ func _place(it: Node2D, target: Node2D) -> void:
 	tw.tween_property(it, "scale", Vector2(1.2, 0.8), 0.08)
 	tw.tween_property(it, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	Sfx.play("snap")
+	burst(dest)
 	_left -= 1
 	if _left <= 0:
 		busy = true
@@ -241,3 +242,10 @@ func auto_solve() -> void:
 					_on_release(t.position)
 				break
 		await wait(0.3)
+
+
+func hint_node() -> Node2D:
+	for it in _items:
+		if not it.has_meta("done"):
+			return it
+	return null

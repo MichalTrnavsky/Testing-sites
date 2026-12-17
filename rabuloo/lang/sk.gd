@@ -13,6 +13,7 @@ const TEXT := {
 	"unlocked": "Hurá! Máme nové hry!",
 	"try_again": "Skús to ešte raz.",
 	"not_this": "Toto nie. Skús iné.",
+	"hint": "Pozri sa sem!",
 	"level_done": "Hurá! Zvládli sme to!",
 	"praise_1": "Výborne!",
 	"praise_2": "Paráda!",

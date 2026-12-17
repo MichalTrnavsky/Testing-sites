@@ -13,6 +13,7 @@ const TEXT := {
 	"unlocked": "Oba! Temos jogos novos!",
 	"try_again": "Tente de novo.",
 	"not_this": "Esse não. Tente outro.",
+	"hint": "Olha aqui!",
 	"level_done": "Oba! Conseguimos!",
 	"praise_1": "Muito bem!",
 	"praise_2": "Demais!",

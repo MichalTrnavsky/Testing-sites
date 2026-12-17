@@ -43,6 +43,7 @@ func _on_press(pos: Vector2) -> void:
 	for o in _items:
 		if hit(o, pos):
 			if o == _odd:
+				burst(o.position)
 				squish(o)
 				bounce(o)
 				correct.emit("")
@@ -58,3 +59,7 @@ func auto_solve() -> void:
 		if not busy and is_instance_valid(_odd):
 			tap(_odd.position)
 		await wait(0.35)
+
+
+func hint_node() -> Node2D:
+	return _odd if is_instance_valid(_odd) else null

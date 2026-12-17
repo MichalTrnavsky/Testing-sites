@@ -50,6 +50,7 @@ func _on_press(pos: Vector2) -> void:
 		if hit(t, pos):
 			if t.get_meta("value") == _answer:
 				squish(t)
+				burst(t.position)
 				for i in _objects.size():
 					bounce(_objects[i], 0.12 * i)
 				correct.emit("num_%d" % _answer)
@@ -68,3 +69,10 @@ func auto_solve() -> void:
 					tap(t.position)
 					break
 		await wait(0.3)
+
+
+func hint_node() -> Node2D:
+	for t in _tiles:
+		if is_instance_valid(t) and t.get_meta("value") == _answer:
+			return t
+	return null

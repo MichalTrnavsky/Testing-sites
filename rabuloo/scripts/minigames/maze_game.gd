@@ -172,6 +172,7 @@ func _try_move(pos: Vector2) -> void:
 		_dragging = false
 		_hero.rotation = 0
 		squish(_goal)
+		burst(_goal.position, Color("#f08bb4"), 14)
 		bounce(_hero)
 		busy = true
 		await wait(0.7)
@@ -199,3 +200,7 @@ func auto_solve() -> void:
 			await wait(0.05)
 		_try_move(_cell_pos(c))
 		await wait(0.2)
+
+
+func hint_node() -> Node2D:
+	return _hero

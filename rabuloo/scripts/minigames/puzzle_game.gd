@@ -127,6 +127,7 @@ func _on_release(_pos: Vector2) -> void:
 		t.tween_property(p, "scale", Vector2.ONE, 0.12)
 		p.get_child(0).visible = false  # tieň netreba
 		Sfx.play("snap")
+		burst(home)
 		_left -= 1
 		if _left <= 0:
 			busy = true
@@ -149,3 +150,10 @@ func auto_solve() -> void:
 		_on_drag(p.get_meta("home"))
 		_on_release(p.get_meta("home"))
 		await wait(0.25)
+
+
+func hint_node() -> Node2D:
+	for p in _pieces:
+		if not p.has_meta("done"):
+			return p
+	return null

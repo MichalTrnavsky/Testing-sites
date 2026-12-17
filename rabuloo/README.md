@@ -17,6 +17,8 @@ Engine: **Godot 4.5** (zadarmo, open source).
 
 Všetky plastelínové predmety: [docs/screenshots/08_predmety.png](docs/screenshots/08_predmety.png)
 
+**Ukážkové video (42 s, so zvukom):** [docs/ukazka.mp4](docs/ukazka.mp4)
+
 ## Obsah hry
 
 **15 hier × 5 úrovní = 75 úrovní.** Obtiažnosť v každej hre stúpa. Obsah úrovne (farby, predmety,
@@ -69,6 +71,16 @@ zajac), hračky (lopta, balónik, auto, raketa, loďka) a príroda (slniečko, s
 
 **Zadarmo / platené:** v každej hre sú prvé 2 úrovne zadarmo (30 úrovní), ostatných 45 odomkne
 jednorazový nákup. Mení sa to konštantou `FREE_PER_CATEGORY` v `levels/level_catalog.gd`.
+
+**Animácie:**
+- **Sova:** dýcha, žmurká, rozhliada sa, očami sleduje prst dieťaťa, pri reči hýbe zobákom,
+  pri správnej odpovedi sa teší (poskok, mávanie krídlami), pri chybe sa zamyslí (nakloní hlavu),
+  na konci úrovne oslavuje (poskoky, piruetka) a na privítanie zamáva.
+- **Prechody medzi obrazovkami:** kruhová clona so zvlneným plastelínovým okrajom (`autoload/transition.gd`).
+- **Živé menu:** plávajúce oblaky, kývajúce sa kvietky, občas preletí motýľ, písmená nadpisu sa vlnia,
+  tlačidlo Hrať pulzuje, dlaždice hier pri otvorení vyskočia.
+- **Odmeny:** hviezdičky vyletia pri každej správnej odpovedi, konfety na konci, otáčajúce sa lúče za novou nálepkou.
+- **Nápoveda:** keď dieťa 9 sekúnd nič nerobí, správna vec sa zatrasie a Sova povie „Pozri sa sem!“.
 
 ## Čo ďalej kostra obsahuje
 
@@ -123,7 +135,8 @@ Hra nahrávky načíta automaticky podľa zvoleného jazyka (`.mp3`, `.ogg` aj `
 ## Štruktúra
 
 ```
-autoload/   Lang (jazyky), GameState (postup, odomknutie), Store (nákupy), Sfx (hudba a zvuky)
+autoload/   Lang (jazyky), GameState (postup, odomknutie), Store (nákupy), Sfx (hudba a zvuky),
+            Transition (prechody medzi obrazovkami)
 lang/       texty a repliky v 10 jazykoch
 levels/     LevelCatalog – hry a ich úrovne
 scenes/     main_menu, level_select (výber hry a úrovne), level (spúšťa minihru), album (nálepky)

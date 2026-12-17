@@ -87,6 +87,8 @@ func _evaluate() -> void:
 		b.set_meta("matched", true)
 		squish(a)
 		squish(b)
+		burst(a.position)
+		burst(b.position)
 		_left -= 1
 		if _left <= 0:
 			await wait(0.5)

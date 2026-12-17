@@ -15,7 +15,7 @@ func _ready() -> void:
 
 	var home := UI.clay_icon_button("house", Color("#d98b6f"))
 	home.position = Vector2(30, 30)
-	home.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main_menu.tscn"))
+	home.pressed.connect(func(): Transition.go("res://scenes/main_menu.tscn"))
 	add_child(home)
 
 	var title := UI.clay_title(Lang.t("ui_stickers"), 110)

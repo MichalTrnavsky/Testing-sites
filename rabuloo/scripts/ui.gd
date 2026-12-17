@@ -68,7 +68,7 @@ static func set_button_color(b: Button, color: Color) -> void:
 	bg.color = color
 
 
-static func background(parent: Control, color := Color("#fbecd2")) -> void:
+static func background(parent: Control, color := Color("#fbecd2"), lively := false) -> void:
 	var bg := ColorRect.new()
 	bg.color = color
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -88,6 +88,63 @@ static func background(parent: Control, color := Color("#fbecd2")) -> void:
 		hill.color = h[2]
 		hill.wobble = 0.5
 		parent.add_child(hill)
+	if lively:
+		_add_life(parent, vp)
+
+
+## Oblaky, ktoré pomaly plávajú, kvietky na kopčekoch, ktoré sa kývu, a občas preletí motýľ.
+static func _add_life(parent: Control, vp: Vector2) -> void:
+	var sky := Node2D.new()
+	parent.add_child(sky)
+	parent.move_child(sky, 1)  # hneď za podkladom, pred kopčekmi
+	for i in 3:
+		var c := ClayObjects.make("cloud", randf_range(0.9, 1.3))
+		c.modulate = Color(1, 1, 1, 0.9)
+		var y := randf_range(180, 420)
+		var start := randf_range(-150, vp.x)
+		c.position = Vector2(start, y)
+		sky.add_child(c)
+		var speed := randf_range(14.0, 26.0)
+		var t := c.create_tween().set_loops()
+		t.tween_property(c, "position:x", vp.x + 180, (vp.x + 180 - start) / speed)
+		t.tween_callback(func(): c.position.x = -180)
+		t.tween_property(c, "position:x", start, (start + 180) / speed)
+	for i in 6:  # kvietky na kopčekoch
+		var f := ClayObjects.make("flower", randf_range(0.42, 0.55))
+		var x := randf_range(40, vp.x - 40)
+		f.position = Vector2(x, vp.y - randf_range(30, 70))
+		for p in f.get_children():
+			if p.has_meta("main"):
+				p.color = Palette.c(Palette.names().pick_random())
+		parent.add_child(f)
+		f.rotation = -0.08
+		var sw := f.create_tween().set_loops()
+		var d := randf_range(1.2, 1.8)
+		sw.tween_property(f, "rotation", 0.08, d).set_trans(Tween.TRANS_SINE)
+		sw.tween_property(f, "rotation", -0.08, d).set_trans(Tween.TRANS_SINE)
+	var bf := ClayObjects.make("butterfly", 0.5)
+	bf.position = Vector2(-100, -100)
+	parent.add_child(bf)
+	_butterfly_loop(bf, vp)
+
+
+static func _butterfly_loop(bf: Node2D, vp: Vector2) -> void:
+	var flap := bf.create_tween().set_loops()
+	flap.tween_property(bf, "scale:x", 0.25, 0.12)
+	flap.tween_property(bf, "scale:x", 1.0, 0.12)
+	while is_instance_valid(bf) and bf.is_inside_tree():
+		await bf.get_tree().create_timer(randf_range(3.0, 7.0)).timeout
+		if not is_instance_valid(bf) or not bf.is_inside_tree():
+			return
+		var from_left := randf() < 0.5
+		var y0 := randf_range(250, vp.y - 250)
+		bf.position = Vector2(-80 if from_left else vp.x + 80, y0)
+		var t := bf.create_tween()
+		var steps := 5
+		for k in steps:
+			var x := lerpf(bf.position.x, vp.x + 80 if from_left else -80, float(k + 1) / steps)
+			t.tween_property(bf, "position", Vector2(x, y0 + randf_range(-120, 120)), 1.1).set_trans(Tween.TRANS_SINE)
+		await t.finished
 
 
 static func title(text: String, size := 96) -> Label:

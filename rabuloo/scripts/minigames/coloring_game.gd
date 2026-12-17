@@ -56,6 +56,7 @@ func _on_press(pos: Vector2) -> void:
 		return
 	p.color = Palette.c(_current)
 	Sfx.play("splat")
+	burst(pos, Palette.c(_current), 6)
 	squish(p)
 	_painted[p] = true
 	if _painted.size() >= _parts.size() and not done:

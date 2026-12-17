@@ -45,7 +45,7 @@ func _ready() -> void:
 		_music.play()
 
 
-func play(sound: String, pitch_variation := 0.06, volume_db := 0.0) -> void:
+func play(sound: String, pitch_variation := 0.06, volume_db := -4.0) -> void:
 	if not SOUNDS.has(sound):
 		return
 	var p := _players[_next]

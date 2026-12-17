@@ -13,6 +13,7 @@ const TEXT := {
 	"unlocked": "Hurrá! Új játékaink vannak!",
 	"try_again": "Próbáld újra!",
 	"not_this": "Nem ez. Próbálj egy másikat!",
+	"hint": "Nézd csak ide!",
 	"level_done": "Hurrá! Sikerült!",
 	"praise_1": "Nagyszerű!",
 	"praise_2": "Szuper!",

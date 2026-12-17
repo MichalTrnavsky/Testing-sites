@@ -9,12 +9,12 @@ var _panel: Control
 
 
 func _ready() -> void:
-	UI.background(self)
+	UI.background(self, Color("#fbecd2"), true)
 	var size := get_viewport_rect().size
 
 	var home := UI.clay_icon_button("house", Color("#d98b6f"))
 	home.position = Vector2(30, 30)
-	home.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main_menu.tscn"))
+	home.pressed.connect(func(): Transition.go("res://scenes/main_menu.tscn"))
 	add_child(home)
 
 	var parents := UI.clay_button(Lang.t("ui_parents"), Color("#8fa3b8"), Vector2(260, 90), 30)
@@ -33,7 +33,7 @@ func _ready() -> void:
 
 	var album := UI.clay_button(Lang.t("ui_stickers"), Color("#f5b342"), Vector2(250, 90), 30)
 	album.position = Vector2(size.x - 290 - 270, 30)
-	album.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/album.tscn"))
+	album.pressed.connect(func(): Transition.go("res://scenes/album.tscn"))
 	add_child(album)
 
 	_owl = Owl.new()
@@ -44,6 +44,7 @@ func _ready() -> void:
 	GameState.unlock_changed.connect(_on_unlock_changed)
 
 	_owl.speak(Lines.text("choose_game"), "choose_game")
+	_owl.wave()
 	var last: int = GameState.current_category
 	if GameState.reopen_category and last >= 0:
 		GameState.reopen_category = false
@@ -107,6 +108,10 @@ func _build_grid() -> void:
 			st.position = Vector2(28 + k * 26, 26)
 			b.add_child(st)
 		_grid.add_child(b)
+		b.pivot_offset = b.custom_minimum_size / 2.0
+		b.scale = Vector2.ZERO
+		b.create_tween().tween_property(b, "scale", Vector2.ONE, 0.35).set_delay(0.03 * ci) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func _open_category(ci: int) -> void:
@@ -174,7 +179,7 @@ func _on_level_pressed(index: int) -> void:
 	if GameState.is_unlocked(index):
 		GameState.current_level = index
 		GameState.reopen_category = true
-		get_tree().change_scene_to_file("res://scenes/level.tscn")
+		Transition.go("res://scenes/level.tscn")
 	else:
 		_owl.speak(Lines.text("locked_level"), "locked_level")
 		_open_shop()

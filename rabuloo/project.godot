@@ -15,6 +15,7 @@ Lang="*res://autoload/lang.gd"
 GameState="*res://autoload/game_state.gd"
 Store="*res://autoload/store.gd"
 Sfx="*res://autoload/sfx.gd"
+Transition="*res://autoload/transition.gd"
 
 [display]
 

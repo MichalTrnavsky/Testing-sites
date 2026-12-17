@@ -3,7 +3,7 @@ extends Control
 
 
 func _ready() -> void:
-	UI.background(self)
+	UI.background(self, Color("#fbecd2"), true)
 	var size := get_viewport_rect().size
 
 	var title := UI.clay_title("Rabuloo", 170)
@@ -17,12 +17,12 @@ func _ready() -> void:
 
 	var play := UI.clay_button(Lang.t("ui_play"), Color("#6cc070"), Vector2(380, 200), 80)
 	play.position = Vector2(size.x * 0.7 - 190, size.y * 0.6 - 100)
-	play.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/level_select.tscn"))
+	play.pressed.connect(func(): Transition.go("res://scenes/level_select.tscn"))
 	add_child(play)
 
 	var album := UI.clay_button(Lang.t("ui_stickers"), Color("#f5b342"), Vector2(300, 110), 40)
 	album.position = Vector2(size.x * 0.7 - 150, size.y * 0.6 + 140)
-	album.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/album.tscn"))
+	album.pressed.connect(func(): Transition.go("res://scenes/album.tscn"))
 	add_child(album)
 	var star := ClayShape.new()
 	star.kind = "star"
@@ -46,8 +46,39 @@ func _ready() -> void:
 	lang.pressed.connect(_open_languages)
 	add_child(lang)
 
+	# tlačidlo Hrať jemne pulzuje
+	play.pivot_offset = play.custom_minimum_size / 2.0
+	var pulse := play.create_tween().set_loops()
+	pulse.tween_property(play, "scale", Vector2(1.05, 1.05), 0.7).set_trans(Tween.TRANS_SINE)
+	pulse.tween_property(play, "scale", Vector2.ONE, 0.7).set_trans(Tween.TRANS_SINE)
+	_title_wave(title)
+
 	await get_tree().create_timer(0.6).timeout
 	owl.speak(Lines.text("welcome"), "welcome")
+	owl.wave()
+
+
+## Písmená nadpisu po jednom vyskočia (vlna), potom sa to po chvíli opakuje.
+func _title_wave(title: HBoxContainer) -> void:
+	await get_tree().process_frame
+	var letters := title.get_children()
+	for l in letters:
+		l.pivot_offset = Vector2(l.size.x / 2.0, l.size.y * 0.8)
+		l.scale = Vector2.ZERO
+	for i in letters.size():
+		var l: Control = letters[i]
+		l.create_tween().tween_property(l, "scale", Vector2.ONE, 0.45).set_delay(0.07 * i) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	while is_inside_tree():
+		await get_tree().create_timer(4.0).timeout
+		if not is_inside_tree():
+			return
+		for i in letters.size():
+			var l: Control = letters[i]
+			var t := l.create_tween()
+			t.tween_interval(0.08 * i)
+			t.tween_property(l, "scale", Vector2(1.12, 1.18), 0.14).set_trans(Tween.TRANS_SINE)
+			t.tween_property(l, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func _open_languages() -> void:
@@ -82,5 +113,5 @@ func _open_languages() -> void:
 		var b := UI.clay_button(Lang.name_of(c), col, Vector2(320, 96), 38)
 		b.pressed.connect(func():
 			Lang.set_language(c)
-			get_tree().reload_current_scene())
+			Transition.reload())
 		grid.add_child(b)

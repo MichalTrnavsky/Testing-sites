@@ -12,9 +12,63 @@ var area := Rect2()            ## herná plocha (súradnice scény)
 var busy := false              ## počas animácií sa ignoruje dotyk
 var done := false
 
+## Po koľkých sekundách nečinnosti Sova ukáže, čo robiť.
+const HINT_AFTER := 9.0
+
 var _touch_index := -1
+var _hint_timer: Timer
 var _round := 0
 var _round_nodes: Array = []
+
+
+func _ready() -> void:
+	_hint_timer = Timer.new()
+	_hint_timer.wait_time = HINT_AFTER
+	_hint_timer.timeout.connect(_on_idle)
+	add_child(_hint_timer)
+	_hint_timer.start()
+
+
+## Predmet, ktorý sa má pri nápovede zatriasť (správna odpoveď). null = hra nápovedu nemá.
+func hint_node() -> Node2D:
+	return null
+
+
+func _on_idle() -> void:
+	if done or busy:
+		return
+	var n := hint_node()
+	if n and is_instance_valid(n):
+		say.emit("hint")
+		wiggle(n)
+
+
+func wiggle(n: Node2D) -> void:
+	var r := n.rotation
+	var t := n.create_tween()
+	for k in 3:
+		t.tween_property(n, "rotation", r + 0.22, 0.08)
+		t.tween_property(n, "rotation", r - 0.22, 0.08)
+	t.tween_property(n, "rotation", r, 0.08)
+	burst(n.global_position - global_position, Color("#fff3c4"), 6)
+
+
+## Hviezdičky, ktoré vyletia z miesta (pri správnej odpovedi).
+func burst(pos: Vector2, color := Color("#f5c542"), n := 10) -> void:
+	for k in n:
+		var s := ClayShape.new()
+		s.kind = "star" if k % 2 == 0 else "circle"
+		s.radius = randf_range(9, 16) if s.kind == "star" else randf_range(5, 8)
+		s.color = color if k % 3 else Color.WHITE.lerp(color, 0.4)
+		s.shadow_strength = 0.4
+		s.position = pos
+		add_child(s)
+		var dir := Vector2.from_angle(k * TAU / n + randf_range(-0.3, 0.3)) * randf_range(70, 140)
+		var t := s.create_tween().set_parallel()
+		t.tween_property(s, "position", pos + dir, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		t.tween_property(s, "rotation", randf_range(-3, 3), 0.45)
+		t.tween_property(s, "scale", Vector2.ZERO, 0.3).set_delay(0.25)
+		t.chain().tween_callback(s.queue_free)
 
 
 func setup(p: Dictionary, a: Rect2) -> void:
@@ -42,6 +96,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if done:
 		return
 	if event is InputEventScreenTouch:
+		if _hint_timer:
+			_hint_timer.start()  # dieťa niečo robí – nápoveda počká
 		var pos: Vector2 = (make_input_local(event) as InputEventScreenTouch).position
 		if event.pressed and _touch_index == -1:
 			_touch_index = event.index

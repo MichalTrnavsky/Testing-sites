@@ -29,7 +29,7 @@ func _ready() -> void:
 
 	var home := UI.clay_icon_button("house", Color("#d98b6f"))
 	home.position = Vector2(30, 30)
-	home.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/level_select.tscn"))
+	home.pressed.connect(func(): Transition.go("res://scenes/level_select.tscn"))
 	add_child(home)
 
 	_owl = Owl.new()
@@ -47,6 +47,7 @@ func _ready() -> void:
 	game.correct.connect(_on_correct)
 	game.wrong.connect(func(key):
 		Sfx.play("wrong")
+		_owl.sad()
 		_say(key if key != "" else "try_again"))
 	game.completed.connect(_on_completed)
 	_say(game.intro_key())
@@ -60,6 +61,7 @@ func _say(key: String) -> void:
 
 func _on_correct(key: String) -> void:
 	Sfx.play("correct")
+	_owl.happy()
 	if key == "":
 		var options := PRAISE.filter(func(p): return p != _last_praise)
 		key = options.pick_random()
@@ -72,6 +74,7 @@ func _on_completed() -> void:
 	if _level["game"] != "coloring":
 		_say("level_done")
 	Sfx.play("fanfare", 0.0)
+	_owl.celebrate()
 	_confetti()
 	if new_sticker:
 		await get_tree().create_timer(1.0).timeout
@@ -92,9 +95,9 @@ func _on_completed() -> void:
 	next.pressed.connect(func():
 		if has_next:
 			GameState.current_level = next_index
-			get_tree().reload_current_scene()
+			Transition.reload()
 		else:
-			get_tree().change_scene_to_file("res://scenes/level_select.tscn"))
+			Transition.go("res://scenes/level_select.tscn"))
 
 
 ## Ďalšia odomknutá úroveň v tej istej kategórii, inak -1.
@@ -113,6 +116,21 @@ func _show_sticker() -> void:
 	st.position = size / 2.0
 	st.scale = Vector2.ZERO
 	st.rotation = -PI
+	# otáčajúce sa lúče za nálepkou
+	var rays := ClayShape.new()
+	rays.kind = "star"
+	rays.radius = 290
+	rays.color = Color("#fff3c4")
+	rays.shadow_strength = 0.0
+	rays.wobble = 0.2
+	rays.modulate = Color(1, 1, 1, 0.0)
+	rays.position = size / 2.0
+	add_child(rays)
+	var rt := rays.create_tween().set_parallel()
+	rt.tween_property(rays, "modulate:a", 0.7, 0.4)
+	rt.tween_property(rays, "rotation", PI, 2.3)
+	rt.chain().tween_property(rays, "modulate:a", 0.0, 0.3)
+	rt.chain().tween_callback(rays.queue_free)
 	add_child(st)
 	Sfx.play("sparkle", 0.0)
 	_say("sticker_new")
