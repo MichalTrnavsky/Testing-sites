@@ -1,5 +1,5 @@
 """Nahovorí príbeh a podľa dĺžky viet vypočíta časovanie videa. Výstup: timeline.json + narration.wav. Použitie: narration.py OUT.wav [PRIEČINOK]
-S priečinkom použije hotové nahrávky viet 01.mp3, 02.mp3… (napr. ElevenLabs), bez neho hlas Kokoro. narration.py --text OUT.json vypíše vety."""
+S priečinkom (hlasy/david) použije nahrávky scén z ElevenLabs a časy slov, bez neho hlas Kokoro. narration.py --text OUT.json vypíše vety."""
 import numpy as np, json, sys, os, subprocess
 VOICE, SPEED, DROP = {'bm_lewis': .65, 'am_onyx': .35}, .78, .94
 # (sekcia hudby, pauza pred, [(veta, pauza po)], pôvodný čas obrazu od, do)
@@ -21,8 +21,17 @@ S = [
 
 
 def load(f, SR):
-    x = np.frombuffer(subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32); a = np.abs(x); i = np.where(a > .012 * a.max())[0]
-    return x[max(0, i[0] - 900):i[-1] + 3500]
+    """Vráti zvuk bez ticha na krajoch a počet orezaných sekúnd na začiatku."""
+    x = np.frombuffer(subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32); a = np.abs(x); i = np.where(a > .012 * a.max())[0]; k = max(0, i[0] - 900)
+    return x[k:i[-1] + 3500], k / SR
+
+
+def recorded(d, n, lines, SR):
+    """Nahrávka scény (n.mp3) + začiatky a konce viet podľa časov slov v casy.json."""
+    x, k = load(f'{d}/{n:02d}.mp3', SR); w = json.load(open(f'{d}/casy.json'))[f'{n:02d}']['slova']; out, i = [], 0
+    for q, _ in lines:
+        m = len(q.split()); assert [c[0].replace('Kale', 'Kael') for c in w[i:i + m]] == q.split(), (n, q, w[i:i + m]); out.append((max(0, w[i][1] - k), min(w[i + m - 1][2] - k, len(x) / SR))); i += m
+    assert i == len(w); return x, out
 
 
 if __name__ == '__main__':
@@ -31,13 +40,16 @@ if __name__ == '__main__':
         U = [dict(id=f'{i + 1:02d}', text=' '.join(q for q, _ in l).replace('Kael', 'Kale')) for i, l in enumerate(x[2] for x in S if x[2])]; k = sum(len(u['text']) for u in U)
         json.dump(dict(voice_id='WdZjiN0nNcik2LBjOHiv', model_id='eleven_multilingual_v2', voice_settings=dict(stability=.45, similarity_boost=.8, style=.35, use_speaker_boost=True), useky=U, vyslovnost=dict(Kael='KAYL; v texte je zamerne Kale, lebo hlas cital Kael ako Kyle', Cedric='SED-rik', Dagny='DAG-nee', Dravos='DRAH-voss', Varni='VAR-nee', Wenwick='WEN-wick', Johanna='joh-HAN-ah'), znakov=k), open(sys.argv[2], 'w'), indent=1, ensure_ascii=False); print(len(U), 'úsekov,', k, 'znakov'); sys.exit()
     from voice import say, master, SR
-    get = (lambda q: load(f'{sys.argv[2]}/{len(clips) + 1:02d}.mp3', SR)) if len(sys.argv) > 2 else lambda q: say(q, VOICE, SPEED, DROP)
+    rec = sys.argv[2] if len(sys.argv) > 2 else None; row = 0
     t = 0; sub, anc, sec, clips = [], [[0, 0]], [], []
     for name, pre, lines, a, b in S:
         if name == 'title' or (name == 'sea' and sec[-1][0] != 'sea'): anc.append([round(t, 3), 10 if name == 'title' else 92.5])  # strih presne tu
         if not sec or sec[-1][0] != name: sec.append([name, round(t, 3), 0])
         t += pre if lines else 0; t0 = t
-        for txt, post in lines: x = master(get(txt)); clips.append((t, x)); d = len(x) / SR; sub.append([round(t, 3), round(t + d, 3), txt.replace('...', '…')]); t += d + post
+        if lines and rec:
+            row += 1; x, tm = recorded(rec, row, lines, SR); clips.append((t, master(x))); sub += [[round(t + u, 3), round(t + v, 3), q.replace('...', '…')] for (q, _), (u, v) in zip(lines, tm)]; t += len(x) / SR + lines[-1][1]
+        elif lines:
+            for txt, post in lines: x = master(say(txt, VOICE, SPEED, DROP)); clips.append((t, x)); d = len(x) / SR; sub.append([round(t, 3), round(t + d, 3), txt.replace('...', '…')]); t += d + post
         if not lines: t += pre
         end = t - (lines[-1][1] if lines else 0); anc += [[round(t0, 3), a], [round(end, 3), b]]; sec[-1][2] = round(t, 3)
     for p, q in zip(anc, anc[1:]): assert q[0] >= p[0] - .01 and q[1] >= p[1], (p, q)
