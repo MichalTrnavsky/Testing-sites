@@ -2,3 +2,5 @@ numpy
 scipy
 opencv-python-headless
 Pillow
+onnxruntime
+mido

@@ -160,7 +160,7 @@ class Scene:
         s.caps = [e for e in s.log if e['k'] == 'capture']; s.spr = {('s', i): soldier_sprite(i) for i in range(6)} | {('b', i): ship_sprite(i) for i in range(6)}
         R = np.random.default_rng(5); s.cloud = np.clip(np.tile(fbm(R, 1024, 1024, 3, 6, .55), (1, 1)) * 1.5, 0, 1); s.cloud = s.mktile(s.cloud); s.glint = s.mktile(fbm(R, 1024, 1024, 24, 4, .6)); s.grain = [R.normal(0, 1.8, (H_, W_, 1)).astype(np.float32) for _ in range(6)]
         yy, xx = np.mgrid[0:H_, 0:W_]; s.vig = (1 - .5 * np.clip(np.hypot((xx - 960) / 1150, (yy - 540) / 700) - .45, 0, 1) ** 1.4)[..., None].astype(np.float32)
-        s.low = ss(yy, 690, 1010)[..., None].astype(np.float32); s.esc = [e for e in s.log if e['k'] == 'escape']
+        s.low = ss(yy, 800, 1060)[..., None].astype(np.float32); s.esc = [e for e in s.log if e['k'] == 'escape']
         for e in s.esc:
             p = path(s.w, e['frm'], e['to']); d = s.w['D'][e['frm']]; e['p'] = p; e['c'] = np.array([d[int(b), int(a)] for a, b in p]); e['l'] = s.w['land'][p[:, 1].astype(int), p[:, 0].astype(int)]
 
@@ -303,7 +303,7 @@ class Scene:
             wd = 30 * z ** .8; sp = scaled(('b', nat), s.spr['b', nat], wd); a = math.sin(t * 2.1) * .05; dr = -np.sign(d[0]) or 1
             for i in range(9): u = ((i / 9 + t * .22) % 1); cv2.ellipse(img, (int(x + dr * wd * (.35 + u * 1.3)), int(y + wd * .02)), (int(wd * (.1 + u * .22)), int(wd * (.02 + u * .05))), 0, 0, 360, tuple(float(v) for v in np.array([176, 212, 216]) * (1 - u * .35)), 1, cv2.LINE_AA)
             h, w = sp.shape[:2]; M = cv2.getRotationMatrix2D((w / 2, h * .8), math.degrees(a), 1); blit(img, cv2.warpAffine(sp, M, (w, h)), x - w / 2, y - h * .82 + math.sin(t * 1.7) * wd * .025, 1, d[0] < 0)
-        put_text(img, e['name'], x, y - (34 if on else 42) * z ** .8 - 62, 1, size=40, fn='GaramondI')
+        if EP.warp(t) > 10: put_text(img, e['name'], x, y - (34 if on else 42) * z ** .8 - 62, 1, size=40, fn='GaramondI')
 
 
 def worker(a):

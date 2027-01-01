@@ -1,4 +1,4 @@
-"""Overí, že každé tvrdenie v titulkoch naozaj nastalo v simulácii. Spustenie: python3 test_fakty.py"""
+"""Overí, že každé tvrdenie v rozprávaní naozaj nastalo v simulácii. Spustenie: python3 test_fakty.py"""
 from history import simulate, NATIONS
 from world import make_world
 import episode as EP
@@ -30,4 +30,6 @@ k, j = dead('Kael'), dead('Johanna')
 ok('Kael zomiera ako 28-ročný, Johanna o dva roky', k['age'] == 28 and 24 <= j['t'] - k['t'] < 36)
 ok('rok 88: detskí vládcovia Bram a Helga obnovia spojenectvo', al[1]['t'] == 88 * 12 and (k['heir'], j['heir']) == ('Bram', 'Helga') and k['hage'] + 6 < 18 and j['hage'] + 4 < 18 and not any(e['k'] == 'ruler_dies' and e['name'] in ('Bram', 'Helga') for e in L))
 ok('Varni na konci sídli v Dravengarde', [c[1] for c in F[-1]['cities'] if c[6] == 'Dravengard' and c[4]] == [V])
+txt = ' '.join(x[2] for x in EP._T['subs'])
+ok('rozprávač hovorí len overené čísla', all(k in txt for k in ('For seventy years', 'fortieth year', 'twenty-two years', 'almost two years', 'Four months later', 'died at twenty-eight', 'two years after him', 'eighty-eighth year')))
 assert all(T)
