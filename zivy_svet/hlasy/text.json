@@ -1,24 +1,11 @@
 {
- "voice": "Bill",
- "voice_id": "pqHfZKP75CvOlQylNhV4",
+ "voice_id": "WdZjiN0nNcik2LBjOHiv",
  "model_id": "eleven_multilingual_v2",
- "output_format": "mp3_44100_128",
  "voice_settings": {
   "stability": 0.45,
   "similarity_boost": 0.8,
   "style": 0.35,
   "use_speaker_boost": true
- },
- "znakov_spolu": 1473,
- "navod": "Kazdu polozku nahovor ako samostatny subor <id>.mp3. Do previous_text a next_text daj susedne vety, aby bol prednes plynuly.",
- "vyslovnost": {
-  "Kale": "KAYL (v titulkoch Kael; zapis Kale je zamerny, hlasy inak citali Kyle)",
-  "Cedric": "SED-rik",
-  "Dagny": "DAG-nee",
-  "Dravos": "DRAH-voss",
-  "Varni": "VAR-nee",
-  "Wenwick": "WEN-wick",
-  "Johanna": "joh-HAN-ah, anglicke J"
  },
  "useky": [
   {
@@ -31,155 +18,113 @@
   },
   {
    "id": "03",
-   "text": "In the beginning, there were six peoples."
+   "text": "In the beginning, there were six peoples. And each had but a single city."
   },
   {
    "id": "04",
-   "text": "And each had but a single city."
+   "text": "No one wrote their story. We set the world in motion, and only watched."
   },
   {
    "id": "05",
-   "text": "No one wrote their story."
-  },
-  {
-   "id": "06",
-   "text": "We set the world in motion, and only watched."
-  },
-  {
-   "id": "07",
    "text": "For seventy years, no one drew a sword."
   },
   {
-   "id": "08",
+   "id": "06",
    "text": "In the fortieth year, Varni and Dravos swore an oath of friendship."
   },
   {
-   "id": "09",
+   "id": "07",
    "text": "It held for twenty-two years."
   },
   {
-   "id": "10",
+   "id": "08",
    "text": "Then the rain stopped."
   },
   {
+   "id": "09",
+   "text": "The fields turned to dust. And the hungry men of Varni marched on their old friends."
+  },
+  {
+   "id": "10",
+   "text": "Both sides sent out their armies at once. Somewhere on the road, they passed each other by. And marched on."
+  },
+  {
    "id": "11",
-   "text": "The fields turned to dust."
-  },
-  {
-   "id": "12",
-   "text": "And the hungry men of Varni marched on their old friends."
-  },
-  {
-   "id": "13",
-   "text": "Both sides sent out their armies at once."
-  },
-  {
-   "id": "14",
-   "text": "Somewhere on the road, they passed each other by."
-  },
-  {
-   "id": "15",
-   "text": "And marched on."
-  },
-  {
-   "id": "16",
    "text": "So when Varni reached Dravengard, there was no army left to defend it."
   },
   {
-   "id": "17",
-   "text": "The city burned."
+   "id": "12",
+   "text": "The city burned. Queen Dagny died within its walls."
   },
   {
-   "id": "18",
-   "text": "Queen Dagny died within its walls."
-  },
-  {
-   "id": "19",
+   "id": "13",
    "text": "But her heir, Johanna, slipped away into the smoke."
   },
   {
-   "id": "20",
+   "id": "14",
    "text": "And far to the south, no one was guarding Varnholt either."
   },
   {
-   "id": "21",
-   "text": "King Cedric fell with his city."
+   "id": "15",
+   "text": "King Cedric fell with his city. His heir, Kale, ran for his life."
   },
   {
-   "id": "22",
-   "text": "His heir, Kale, ran for his life."
-  },
-  {
-   "id": "23",
+   "id": "16",
    "text": "Johanna had been running for almost two years."
   },
   {
-   "id": "24",
-   "text": "At last she reached an island, and founded a village there."
+   "id": "17",
+   "text": "At last she reached an island, and founded a village there. Wenwick."
   },
   {
-   "id": "25",
-   "text": "Wenwick."
-  },
-  {
-   "id": "26",
+   "id": "18",
    "text": "Then... another sail appeared on the horizon."
   },
   {
-   "id": "27",
+   "id": "19",
    "text": "It was Kale."
   },
   {
-   "id": "28",
+   "id": "20",
    "text": "What they said to each other, the world did not record."
   },
   {
-   "id": "29",
+   "id": "21",
    "text": "On the mainland, the last army of Dravos was destroyed."
   },
   {
-   "id": "30",
+   "id": "22",
    "text": "Four months later, the war was over."
   },
   {
-   "id": "31",
-   "text": "Kale died at twenty-eight."
+   "id": "23",
+   "text": "Kale died at twenty-eight. Johanna, two years after him."
   },
   {
-   "id": "32",
-   "text": "Johanna, two years after him."
+   "id": "24",
+   "text": "And in the eighty-eighth year, two children wore the crowns. Bram, and Helga. They swore the old oath once again."
   },
   {
-   "id": "33",
-   "text": "And in the eighty-eighth year, two children wore the crowns."
+   "id": "25",
+   "text": "But Varni still rules from Dravengard. The city it took."
   },
   {
-   "id": "34",
-   "text": "Bram, and Helga."
+   "id": "26",
+   "text": "So tell me. Should they give it back?"
   },
   {
-   "id": "35",
-   "text": "They swore the old oath once again."
-  },
-  {
-   "id": "36",
-   "text": "But Varni still rules from Dravengard."
-  },
-  {
-   "id": "37",
-   "text": "The city it took."
-  },
-  {
-   "id": "38",
-   "text": "So tell me."
-  },
-  {
-   "id": "39",
-   "text": "Should they give it back?"
-  },
-  {
-   "id": "40",
+   "id": "27",
    "text": "Your answer will shape the next hundred years."
   }
- ]
+ ],
+ "vyslovnost": {
+  "Kael": "KAYL; v texte je zamerne Kale, lebo hlas cital Kael ako Kyle",
+  "Cedric": "SED-rik",
+  "Dagny": "DAG-nee",
+  "Dravos": "DRAH-voss",
+  "Varni": "VAR-nee",
+  "Wenwick": "WEN-wick",
+  "Johanna": "joh-HAN-ah"
+ },
+ "znakov": 1486
 }

@@ -28,7 +28,8 @@ def load(f, SR):
 if __name__ == '__main__':
     L = [q for _, _, l, _, _ in S for q, _ in l]
     if sys.argv[1] == '--text':
-        json.dump(dict(voice='Bill', voice_id='pqHfZKP75CvOlQylNhV4', model_id='eleven_multilingual_v2', output_format='mp3_44100_128', voice_settings=dict(stability=.45, similarity_boost=.8, style=.35, use_speaker_boost=True), znakov_spolu=sum(map(len, L)), navod='Kazdu polozku nahovor ako samostatny subor <id>.mp3. Do previous_text a next_text daj susedne vety, aby bol prednes plynuly.', vyslovnost=dict(Kale='KAYL (v titulkoch Kael; zapis Kale je zamerny, hlasy inak citali Kyle)', Cedric='SED-rik', Dagny='DAG-nee', Dravos='DRAH-voss', Varni='VAR-nee', Wenwick='WEN-wick', Johanna='joh-HAN-ah, anglicke J'), useky=[dict(id=f'{i + 1:02d}', text=q.replace('Kael', 'Kale')) for i, q in enumerate(L)]), open(sys.argv[2], 'w'), indent=1, ensure_ascii=False); print(len(L), 'viet,', sum(map(len, L)), 'znakov'); sys.exit()
+        U = [dict(id=f'{i + 1:02d}', text=' '.join(q for q, _ in l).replace('Kael', 'Kale')) for i, l in enumerate(x[2] for x in S if x[2])]; k = sum(len(u['text']) for u in U)
+        json.dump(dict(voice_id='WdZjiN0nNcik2LBjOHiv', model_id='eleven_multilingual_v2', voice_settings=dict(stability=.45, similarity_boost=.8, style=.35, use_speaker_boost=True), useky=U, vyslovnost=dict(Kael='KAYL; v texte je zamerne Kale, lebo hlas cital Kael ako Kyle', Cedric='SED-rik', Dagny='DAG-nee', Dravos='DRAH-voss', Varni='VAR-nee', Wenwick='WEN-wick', Johanna='joh-HAN-ah'), znakov=k), open(sys.argv[2], 'w'), indent=1, ensure_ascii=False); print(len(U), 'úsekov,', k, 'znakov'); sys.exit()
     from voice import say, master, SR
     get = (lambda q: load(f'{sys.argv[2]}/{len(clips) + 1:02d}.mp3', SR)) if len(sys.argv) > 2 else lambda q: say(q, VOICE, SPEED, DROP)
     t = 0; sub, anc, sec, clips = [], [[0, 0]], [], []
