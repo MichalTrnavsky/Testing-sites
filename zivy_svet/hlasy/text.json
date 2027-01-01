@@ -1,0 +1,130 @@
+{
+ "voice_id": "WdZjiN0nNcik2LBjOHiv",
+ "model_id": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "style": 0.35,
+  "use_speaker_boost": true
+ },
+ "useky": [
+  {
+   "id": "01",
+   "text": "Two rulers fled to the same island."
+  },
+  {
+   "id": "02",
+   "text": "Each had lost a throne... to the other."
+  },
+  {
+   "id": "03",
+   "text": "In the beginning, there were six peoples. And each had but a single city."
+  },
+  {
+   "id": "04",
+   "text": "No one wrote their story. We set the world in motion, and only watched."
+  },
+  {
+   "id": "05",
+   "text": "For seventy years, no one drew a sword."
+  },
+  {
+   "id": "06",
+   "text": "In the fortieth year, Varni and Dravos swore an oath of friendship."
+  },
+  {
+   "id": "07",
+   "text": "It held for twenty-two years."
+  },
+  {
+   "id": "08",
+   "text": "Then the rain stopped."
+  },
+  {
+   "id": "09",
+   "text": "The fields turned to dust. And the hungry men of Varni marched on their old friends."
+  },
+  {
+   "id": "10",
+   "text": "Both sides sent out their armies at once. Somewhere on the road, they passed each other by. And marched on."
+  },
+  {
+   "id": "11",
+   "text": "So when Varni reached Dravengard, there was no army left to defend it."
+  },
+  {
+   "id": "12",
+   "text": "The city burned. Queen Dagny died within its walls."
+  },
+  {
+   "id": "13",
+   "text": "But her heir, Johanna, slipped away into the smoke."
+  },
+  {
+   "id": "14",
+   "text": "And far to the south, no one was guarding Varnholt either."
+  },
+  {
+   "id": "15",
+   "text": "King Cedric fell with his city. His heir, Kale, ran for his life."
+  },
+  {
+   "id": "16",
+   "text": "Johanna had been running for almost two years."
+  },
+  {
+   "id": "17",
+   "text": "At last she reached an island, and founded a village there. Wenwick."
+  },
+  {
+   "id": "18",
+   "text": "Then... another sail appeared on the horizon."
+  },
+  {
+   "id": "19",
+   "text": "It was Kale."
+  },
+  {
+   "id": "20",
+   "text": "What they said to each other, the world did not record."
+  },
+  {
+   "id": "21",
+   "text": "On the mainland, the last army of Dravos was destroyed."
+  },
+  {
+   "id": "22",
+   "text": "Four months later, the war was over."
+  },
+  {
+   "id": "23",
+   "text": "Kale died at twenty-eight. Johanna, two years after him."
+  },
+  {
+   "id": "24",
+   "text": "And in the eighty-eighth year, two children wore the crowns. Bram, and Helga. They swore the old oath once again."
+  },
+  {
+   "id": "25",
+   "text": "But Varni still rules from Dravengard. The city it took."
+  },
+  {
+   "id": "26",
+   "text": "So tell me. Should they give it back?"
+  },
+  {
+   "id": "27",
+   "text": "Your answer will shape the next hundred years."
+  }
+ ],
+ "vyslovnost": {
+  "Kael": "KAYL; v texte je zamerne Kale, lebo hlas cital Kael ako Kyle",
+  "Cedric": "SED-rik",
+  "Dagny": "DAG-nee",
+  "Dravos": "DRAH-voss",
+  "Varni": "VAR-nee",
+  "Wenwick": "WEN-wick",
+  "Johanna": "joh-HAN-ah"
+ },
+ "znakov": 1486
+}
