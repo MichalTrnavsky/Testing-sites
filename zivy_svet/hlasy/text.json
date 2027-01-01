@@ -12,7 +12,7 @@
  "znakov_spolu": 1473,
  "navod": "Kazdu polozku nahovor ako samostatny subor <id>.mp3. Do previous_text a next_text daj susedne vety, aby bol prednes plynuly.",
  "vyslovnost": {
-  "Kael": "KAYL",
+  "Kale": "KAYL (v titulkoch Kael; zapis Kale je zamerny, hlasy inak citali Kyle)",
   "Cedric": "SED-rik",
   "Dagny": "DAG-nee",
   "Dravos": "DRAH-voss",
@@ -107,7 +107,7 @@
   },
   {
    "id": "22",
-   "text": "His heir, Kael, ran for his life."
+   "text": "His heir, Kale, ran for his life."
   },
   {
    "id": "23",
@@ -127,7 +127,7 @@
   },
   {
    "id": "27",
-   "text": "It was Kael."
+   "text": "It was Kale."
   },
   {
    "id": "28",
@@ -143,7 +143,7 @@
   },
   {
    "id": "31",
-   "text": "Kael died at twenty-eight."
+   "text": "Kale died at twenty-eight."
   },
   {
    "id": "32",
